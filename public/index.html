@@ -1,824 +1,586 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prompt Engineer Hub — /prompenggener Standar PT Industri + Data Riil</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    @media print { .no-print { display: none !important; } body { background: #fff !important; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Engineer Hub | Private Executive Market &amp; 1.000.000 Messages</title>
+<style>
+  :root {
+    --bg: #040712; --surface: rgba(15, 23, 42, 0.72); --border: rgba(148, 163, 184, 0.16);
+    --text: #f8fafc; --muted: #94a3b8;
+    --emerald: #10b981; --cyan: #06b6d4; --indigo: #6366f1; --amber: #f59e0b;
+    --rose: #f43f5e; --violet: #8b5cf6; --teal: #14b8a6; --sky: #0ea5e9;
+    --fuchsia: #d946ef; --orange: #f97316; --lime: #84cc16; --pink: #ec4899;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+  #bgCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .aurora {
+    position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(90px); opacity: 0.42;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(6,182,212,0.55), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(139,92,246,0.50), transparent 42%),
+      radial-gradient(circle at 50% 80%, rgba(16,185,129,0.45), transparent 45%);
+    animation: auroraFloat 18s ease-in-out infinite alternate;
+  }
+  @keyframes auroraFloat {
+    0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+    100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+  }
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes pulseRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(6,182,212,0.45); } 50% { box-shadow: 0 0 0 14px rgba(6,182,212,0); } }
+
+  /* OWNER-ONLY VAULT LOCK SCREEN */
+  #vaultGate {
+    position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .vault-card {
+    width: 100%; max-width: 440px; padding: 34px 28px; border-radius: 22px;
+    background: rgba(9, 14, 30, 0.84); border: 1px solid rgba(56, 189, 248, 0.28);
+    backdrop-filter: blur(20px); box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+    animation: fadeUp 0.6s ease both;
+  }
+  .shield-orb {
+    width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; position: relative;
+    display: grid; place-items: center; background: radial-gradient(circle, rgba(6,182,212,0.28), rgba(15,23,42,0.9));
+    border: 2px solid var(--cyan); animation: pulseRing 2.6s infinite;
+  }
+  .shield-orb::after {
+    content: ""; position: absolute; inset: -8px; border-radius: 50%;
+    border: 1.5px dashed rgba(139,92,246,0.7); animation: spinSlow 14s linear infinite;
+  }
+  .vault-card h1 { text-align: center; font-size: 1.28rem; letter-spacing: 0.03em; background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .vault-sub { text-align: center; font-size: 0.78rem; color: var(--muted); margin: 6px 0 20px; line-height: 1.45; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 0.74rem; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+  .field input, select {
+    width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border);
+    background: rgba(2, 6, 23, 0.85); color: var(--text); font-size: 0.86rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(6,182,212,0.2); }
+  .btn {
+    border: 0; border-radius: 11px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.84rem;
+    transition: transform 0.18s, filter 0.18s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn-primary { width: 100%; background: linear-gradient(135deg, #06b6d4, #6366f1, #10b981); color: #030712; box-shadow: 0 10px 28px rgba(6,182,212,0.3); }
+  .btn-ghost { background: rgba(30,41,59,0.75); color: var(--text); border: 1px solid var(--border); }
+  .btn-accent { background: linear-gradient(135deg, #f59e0b, #f43f5e); color: #fff; }
+  .err-box { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.45); color: #fda4af; font-size: 0.78rem; display: none; }
+  .vault-links { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; background: rgba(30,41,59,0.75); border: 1px solid var(--border); color: #cbd5e1; text-decoration: none; }
+
+  /* MAIN EXECUTIVE DASHBOARD */
+  #appShell { position: relative; z-index: 5; display: none; padding-bottom: 48px; }
+  .ticker-bar { overflow: hidden; white-space: nowrap; background: rgba(2,6,23,0.9); border-bottom: 1px solid var(--border); padding: 8px 0; font-size: 0.76rem; }
+  .ticker-track { display: inline-block; animation: tickerScroll 48s linear infinite; }
+  .ticker-item { display: inline-block; margin: 0 18px; }
+  .pos { color: var(--emerald); font-weight: 700; }
+  .neg { color: var(--rose); font-weight: 700; }
+
+  header.topbar {
+    position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+    background: rgba(4, 7, 18, 0.82); border-bottom: 1px solid var(--border);
+    padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .brand-title { font-size: 1.08rem; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #34d399, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .brand-meta { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  .wrap { max-width: 1460px; margin: 0 auto; padding: 20px; display: grid; gap: 18px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    backdrop-filter: blur(14px); position: relative; overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    animation: fadeUp 0.5s ease both;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent, var(--cyan)); box-shadow: 0 14px 36px rgba(0,0,0,0.38); }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent, linear-gradient(90deg, #06b6d4, #8b5cf6)); }
+  .kpi-l { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi-v { font-size: 1.52rem; font-weight: 800; margin: 6px 0 4px; }
+  .kpi-s { font-size: 0.75rem; color: var(--muted); }
+
+  .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  h2 { font-size: 0.98rem; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .scroll-box { max-height: 360px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid rgba(148,163,184,0.12); text-align: left; }
+  th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: #0b1120; }
+
+  .sec-row { display: grid; grid-template-columns: 165px 1fr 68px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 0.78rem; }
+  .bar-bg { height: 11px; border-radius: 999px; background: rgba(30,41,59,0.9); overflow: hidden; }
+  .bar-val { height: 100%; border-radius: 999px; transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* 12 ACCENT COLOR PILLS + 1.000.000 MESSAGES GRID */
+  .accent-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .accent-pill {
+    border: 1px solid var(--border); background: rgba(15,23,42,0.85); color: #e2e8f0;
+    padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .accent-pill:hover { transform: scale(1.04); }
+  .accent-pill.active { border-color: var(--c, #fff); box-shadow: 0 0 14px var(--c, rgba(255,255,255,0.35)); background: rgba(30,41,59,0.95); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, #06b6d4); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .toolbar input { flex: 1; min-width: 170px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(2,6,23,0.8); color: var(--text); font-size: 0.82rem; }
+  .msg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 11px; }
+  .msg-card {
+    background: rgba(7, 12, 26, 0.86); border: 1px solid rgba(148,163,184,0.14);
+    border-left: 4px solid var(--c, #06b6d4); border-radius: 12px; padding: 12px 13px;
+    animation: fadeUp 0.35s ease both; transition: transform 0.2s, border-color 0.2s;
+  }
+  .msg-card:hover { transform: translateY(-2px); border-color: var(--c, #06b6d4); }
+  .msg-top { display: flex; justify-content: space-between; font-size: 0.69rem; color: var(--muted); margin-bottom: 5px; }
+  .msg-title { font-size: 0.83rem; font-weight: 700; margin-bottom: 5px; line-height: 1.35; }
+  .msg-body { font-size: 0.75rem; color: var(--muted); line-height: 1.45; }
+  .msg-metric { margin-top: 7px; font-size: 0.77rem; font-weight: 800; color: var(--c, #06b6d4); }
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.8rem; }
+</style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+<body>
+<div class="aurora" id="auroraLayer"></div>
+<canvas id="bgCanvas"></canvas>
 
-  <!-- ==================== 1. LOGIN PAGE (RBAC GATE) ==================== -->
-  <section id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#1E3A5F] via-slate-900 to-slate-950">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-7 sm:p-8 space-y-6">
-      <div class="space-y-1.5">
-        <div class="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-wider text-[#1E3A5F] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
-          <span>/prompenggener Enterprise</span> • <span>HMAC-SHA256 RBAC</span>
-        </div>
-        <h1 class="text-2xl font-extrabold text-slate-900">Prompt Engineer Studio</h1>
-        <p class="text-xs text-slate-500">Pembuat prompt deterministik berstandar perusahaan/PT (CO-STAR, CRISPE, RISEN, GHANI-HARD-SPEC) terhubung ke data bursa PT riil &amp; Folder File Khusus.</p>
-      </div>
-
-      <form id="loginForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Username</label>
-          <input id="inUser" type="text" required value="admin" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1E3A5F]" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-          <input id="inPass" type="password" required placeholder="Masukkan password..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1E3A5F]" />
-        </div>
-        <div id="loginErr" class="hidden text-xs font-semibold text-orange-700 bg-orange-50 border border-orange-200 rounded-xl p-3"></div>
-        <button type="submit" class="w-full bg-[#1E3A5F] hover:bg-slate-800 text-white font-extrabold text-sm py-3 rounded-xl shadow transition">
-          Masuk ke Prompt Engineer Studio
-        </button>
-      </form>
-
-      <div class="pt-4 border-t border-slate-200 space-y-2 text-[11px] text-slate-500">
-        <div class="font-bold text-slate-700">Isi Cepat Role Pengujian:</div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="fillCred('admin','GhaniAdmin2026!')" class="border border-slate-200 hover:border-[#1E3A5F] rounded-xl p-2 text-left transition">
-            <div class="font-extrabold text-[#1E3A5F]">🛡️ Role ADMIN</div>
-            <div class="text-[10px]">CRUD Template + Vault + Audit</div>
-          </button>
-          <button type="button" onclick="fillCred('analyst','GhaniAnalyst2026!')" class="border border-slate-200 hover:border-slate-400 rounded-xl p-2 text-left transition">
-            <div class="font-extrabold text-slate-700">📊 Role ANALYST</div>
-            <div class="text-[10px]">Compile Prompt + Ekspor</div>
-          </button>
-        </div>
-      </div>
+<!-- GERBANG PRIBADI OWNER-ONLY (ZERO-TRUST) -->
+<section id="vaultGate">
+  <div class="vault-card">
+    <div class="shield-orb">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
     </div>
-  </section>
+    <h1>PRIVATE EXECUTIVE VAULT</h1>
+    <p class="vault-sub">
+      <strong>prompt-engineer-hub.vercel.app</strong> terkunci secara pribadi.<br>
+      Akses dibatasi khusus Owner &amp; akun berizin RBAC (ISO 27001).
+    </p>
+    <div class="field">
+      <label>Email Owner / Akun Berizin</label>
+      <input id="loginEmail" type="email" placeholder="rizqighani@rizqighaniadinata.my.id" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Master Password</label>
+      <input id="loginPass" type="password" placeholder="Masukkan Master Password" autocomplete="current-password">
+    </div>
+    <div class="field">
+      <label>PIN Keamanan 6 Digit</label>
+      <input id="loginPin" type="password" maxlength="6" placeholder="6 Digit PIN Owner">
+    </div>
+    <button class="btn btn-primary" onclick="doLogin()">BUKA BRANKAS EKSEKUTIF</button>
+    <div id="loginErr" class="err-box"></div>
+    <div class="vault-links">
+      <a class="chip" href="https://github.com/ghani24ep10007-spec" target="_blank" rel="noreferrer">GitHub Spec</a>
+      <span class="chip">Vercel Serverless</span>
+      <span class="chip">Cloudflare Zero Trust</span>
+      <span class="chip">Supabase RLS</span>
+    </div>
+  </div>
+</section>
 
-  <!-- ==================== 2. MAIN STUDIO VIEW ==================== -->
-  <div id="appView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+<!-- COMMAND CENTER EKSEKUTIF (TERBUKA HANYA PASCA VERIFIKASI SERVER) -->
+<div id="appShell">
+  <div class="ticker-bar"><div class="ticker-track" id="tickerTrack">Memuat ticker pasar riil IDX &amp; Global...</div></div>
+  <header class="topbar">
+    <div>
+      <div class="brand-title">PROMPT ENGINEER HUB v8.0 &bull; EXECUTIVE MARKET INTELLIGENCE</div>
+      <div class="brand-meta">Data Pasar Riil IDX &amp; Global &bull; 1.000.000 Pesan 12 Aksen &bull; RBAC 7-Role &bull; Vercel + Cloudflare + Supabase + GitHub</div>
+    </div>
+    <div class="top-actions">
+      <span class="chip" id="userBadge">-</span>
+      <select id="roleSimSelect" style="width:auto;padding:7px 10px;display:none" onchange="simulateRole()"></select>
+      <button class="btn btn-ghost" onclick="toggleAnim()">Mode Hemat RAM</button>
+      <button class="btn btn-ghost" onclick="refreshAll(true)">Segarkan Riil</button>
+      <button class="btn btn-accent" onclick="doLogout()">Kunci &amp; Keluar</button>
+    </div>
+  </header>
 
-    <!-- Header -->
-    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
-      <div>
-        <div class="flex flex-wrap items-center gap-2 mb-1.5">
-          <span id="roleBadge" class="mono text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#1E3A5F] text-white">ROLE</span>
-          <span id="userLabel" class="text-xs font-semibold text-slate-600">-</span>
-          <span id="groundStatusBadge" class="mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">GROUNDING: BELUM DISUNTIK</span>
-        </div>
-        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Enterprise Prompt Engineering Studio (/prompenggener)</h1>
-        <p class="text-xs text-slate-500">Kompilasi prompt berstandar industri (ISO/OWASP, PMBOK, CRISP-DM, Knaflic) dengan suntikan Data PT Riil IDX &amp; Global + Audit Skor 6 Dimensi.</p>
+  <main class="wrap">
+    <section class="kpi-row">
+      <div class="card" style="--accent:var(--emerald)">
+        <div class="kpi-l">IHSG (^JKSE) Live</div>
+        <div class="kpi-v" id="kIhsg">...</div>
+        <div class="kpi-s" id="kIhsgSub">Menarik data Yahoo Finance...</div>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 no-print">
-        <button id="tBtnBuild" onclick="switchTab('build')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-[#1E3A5F] text-white">1. Builder &amp; Audit Prompt</button>
-        <button id="tBtnData" onclick="switchTab('data')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-300 text-slate-700">2. Data PT Riil &amp; CSV</button>
-        <button id="tBtnLib" onclick="switchTab('lib')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-300 text-slate-700">3. Pustaka Template</button>
-        <button id="tBtnVault" onclick="switchTab('vault')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-300 text-slate-700">4. Folder File Khusus</button>
-        <button onclick="window.print()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-800">🖨️ PDF</button>
-        <button onclick="logout()" class="px-3 py-2 rounded-xl text-xs font-bold bg-orange-600 text-white">Keluar</button>
+      <div class="card" style="--accent:var(--indigo)">
+        <div class="kpi-l">S&amp;P 500 (^GSPC) Global</div>
+        <div class="kpi-v" id="kSp">...</div>
+        <div class="kpi-s" id="kSpSub">Benchmark Amerika Serikat</div>
       </div>
-    </header>
+      <div class="card" style="--accent:var(--violet)">
+        <div class="kpi-l">Kurs USD / IDR Live</div>
+        <div class="kpi-v" id="kUsd">...</div>
+        <div class="kpi-s" id="kFxTot">Memuat kurs seluruh negara...</div>
+      </div>
+      <div class="card" style="--accent:var(--amber)">
+        <div class="kpi-l">Ruang Pesan Eksekutif</div>
+        <div class="kpi-v">1.000.000</div>
+        <div class="kpi-s">12 Warna Aksen &bull; Dinamis Serverless</div>
+      </div>
+      <div class="card" style="--accent:var(--pink)">
+        <div class="kpi-l">Keamanan &amp; RBAC Aktif</div>
+        <div class="kpi-v" id="kRole">-</div>
+        <div class="kpi-s" id="kCloudStatus">Owner-Only Gate Aktif</div>
+      </div>
+    </section>
 
-    <!-- ==================== TAB 1: PROMPT BUILDER + LIVE QUALITY AUDIT ==================== -->
-    <main id="tabBuild" class="space-y-6">
-      <!-- 4 KPI Executive Tiles -->
-      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-4">
-          <div class="text-xs font-semibold text-slate-500">Skor Kualitas Prompt</div>
-          <div id="kpiScore" class="mono text-2xl font-extrabold text-[#1E3A5F] mt-1">- / 100</div>
-          <div id="kpiGrade" class="text-[11px] font-bold text-slate-500 mt-0.5">Siap dikompilasi</div>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4">
-          <div class="text-xs font-semibold text-slate-500">Estimasi Token &amp; Beban</div>
-          <div id="kpiTokens" class="mono text-2xl font-extrabold text-slate-900 mt-1">0 tok</div>
-          <div id="kpiComplex" class="text-[11px] text-slate-500 mt-0.5">-</div>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4">
-          <div class="text-xs font-semibold text-slate-500">Data PT Riil Terhubung</div>
-          <div id="kpiGroundPt" class="text-sm font-extrabold text-[#1E3A5F] mt-1 truncate">Belum dipilih</div>
-          <div id="kpiGroundSub" class="mono text-[10px] text-slate-500 truncate">Pilih di Tab 2 atau tombol cepat</div>
-        </div>
-        <div class="bg-white border-2 border-orange-300 rounded-2xl p-4">
-          <div class="text-xs font-semibold text-slate-500">Dimensi Perlu Penguatan</div>
-          <div id="kpiWeak" class="text-sm font-extrabold text-orange-600 mt-1 truncate">-</div>
-          <div class="text-[11px] text-orange-700 font-semibold mt-0.5">Sorotan otomatis &lt; 75</div>
-        </div>
-      </section>
-
-      <section class="grid lg:grid-cols-12 gap-6">
-        <!-- Form Input Builder -->
-        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-5 space-y-3.5 text-xs">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold uppercase text-[#1E3A5F] bg-sky-50 px-2 py-0.5 rounded">Input Terstruktur</span>
-              <h2 class="text-base font-extrabold text-slate-900 mt-1">Konfigurasi Master Prompt</h2>
-            </div>
-            <button onclick="quickGroundBbca()" class="bg-slate-100 hover:bg-slate-200 text-[#1E3A5F] font-bold px-3 py-1.5 rounded-lg no-print">⚡ Suntik BBCA.JK</button>
-          </div>
-
-          <form id="promptForm" class="space-y-3">
-            <div class="grid sm:grid-cols-3 gap-2">
-              <div>
-                <label class="font-bold text-slate-700">Framework</label>
-                <select id="fFramework" class="w-full mt-1 border border-slate-300 rounded-lg px-2 py-2 bg-white">
-                  <option value="GHANI-HARD-SPEC">GHANI-HARD-SPEC</option>
-                  <option value="CO-STAR">CO-STAR (Executive)</option>
-                  <option value="CRISPE">CRISPE (Analitik)</option>
-                  <option value="RISEN">RISEN (Stepwise)</option>
-                  <option value="RTF">RTF (Ringkas)</option>
-                </select>
-              </div>
-              <div>
-                <label class="font-bold text-slate-700">Standar Industri</label>
-                <select id="fStandard" class="w-full mt-1 border border-slate-300 rounded-lg px-2 py-2 bg-white">
-                  <option value="Enterprise Full-Stack Cloud & ISO 27001">Full-Stack Cloud &amp; ISO 27001</option>
-                  <option value="Storytelling with Data (Knaflic) & PMBOK">Eksekutif (Knaflic) &amp; PMBOK</option>
-                  <option value="CRISP-DM Data Science & IEEE">CRISP-DM Data Science</option>
-                  <option value="OWASP Top 10 & UU PDP Indonesia">OWASP Security &amp; UU PDP</option>
-                </select>
-              </div>
-              <div>
-                <label class="font-bold text-slate-700">Target Model AI</label>
-                <select id="fTargetAi" class="w-full mt-1 border border-slate-300 rounded-lg px-2 py-2 bg-white">
-                  <option value="Gemini / ChatGPT / Claude Code">Universal (Gemini/GPT/Claude)</option>
-                  <option value="Gemini Canvas & NotebookLM">Gemini Canvas &amp; NotebookLM</option>
-                  <option value="Claude Code (Terminal DevOps)">Claude Code DevOps</option>
-                  <option value="DeepSeek R1 / V3">DeepSeek R1 / V3</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="font-bold text-slate-700">[ROLE] Persona &amp; Spesialisasi</label>
-              <input id="fRole" required value="Senior Full-Stack Cloud Architect (Node 22 LTS, Vercel, Cloudflare, Supabase) & Windows PowerShell 5.1 DevOps Specialist" class="w-full mt-1 border border-slate-300 rounded-lg px-3 py-2" />
-            </div>
-
-            <div>
-              <label class="font-bold text-slate-700">[CONTEXT] Ekosistem &amp; Latar Belakang</label>
-              <textarea id="fContext" rows="2" class="w-full mt-1 border border-slate-300 rounded-lg px-3 py-2">Ekosistem Rizqi Ghani Adinata | Node Utama: Lenovo ThinkPad (E:\Server) | Backup: ASUS (D:\Server) | Domain: syifanur.my.id, ghanisyifa.my.id, rizqighaniadinata.my.id, abifernterm.my.id.</textarea>
-            </div>
-
-            <div>
-              <label class="font-bold text-slate-700">[OBJECTIVE] Tujuan Utama Prompt *</label>
-              <textarea id="fObjective" rows="3" required class="w-full mt-1 border border-slate-300 rounded-lg px-3 py-2">Rancang dan bangun WebApp analitik kinerja perusahaan/PT berbasis data pasar riil (IDX & Global) lengkap dengan autentikasi RBAC Admin, visualisasi eksekutif 1 warna aksen = 1 pesan, serta skrip PowerShell 5.1 deployment 1-kali jalan.</textarea>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-2">
-              <div>
-                <label class="font-bold text-slate-700">Format Output Target</label>
-                <input id="fOutputFmt" value="Full Script PowerShell 5.1 + Laporan Markdown & CSV" class="w-full mt-1 border border-slate-300 rounded-lg px-2.5 py-2" />
-              </div>
-              <div>
-                <label class="font-bold text-slate-700">Hard Constraints &amp; Guardrails</label>
-                <input id="fConstraints" value="Zero-error idempoten, Node 22.x LTS, nol Drive C: bloat, verifikasi HTTP 200 nyata, format angka Indonesia." class="w-full mt-1 border border-slate-300 rounded-lg px-2.5 py-2" />
-              </div>
-            </div>
-
-            <div>
-              <label class="font-bold text-slate-700 block mb-1.5">Mode / Slash Modifiers Aktif:</label>
-              <div id="modChips" class="flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-1 no-print">
-              <button type="submit" class="flex-1 bg-[#1E3A5F] hover:bg-slate-800 text-white font-extrabold py-2.5 rounded-xl">⚡ Kompilasi &amp; Audit Prompt</button>
-              <button id="btnSaveTpl" type="button" onclick="saveCurrentToLibrary()" class="bg-slate-900 text-white font-bold px-4 py-2.5 rounded-xl">💾 Simpan Template</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Output Prompt + Grafik Audit Kualitas 6 Dimensi -->
-        <div class="lg:col-span-6 space-y-5">
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
-            <span class="text-[10px] font-bold uppercase text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Batang Horizontal Terurut • Mulai 0 (Skala 0–100)</span>
-            <h2 id="titleAuditChart" class="text-sm font-extrabold text-slate-900">Audit Kualitas 6 Dimensi Prompt Standar Industri</h2>
-            <p class="text-[11px] text-slate-500">Navy = sangat kuat (&ge; 90) • Abu-abu = baik • <span class="text-orange-600 font-bold">Oranye = perlu penguatan (&lt; 75)</span></p>
-            <div class="h-48"><canvas id="chartAudit"></canvas></div>
-            <div id="suggestBox" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-700"></div>
-          </div>
-
-          <div class="bg-slate-950 text-emerald-300 rounded-2xl p-5 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-              <span class="mono text-xs font-bold">OUTPUT COMPILED MASTER PROMPT</span>
-              <div class="flex gap-1.5 no-print">
-                <button onclick="copyCompiled()" class="bg-[#1E3A5F] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">📋 Salin</button>
-                <button onclick="exportPrompt('md')" class="bg-slate-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">⬇ .MD</button>
-                <button onclick="exportPrompt('json')" class="bg-slate-800 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">⬇ .JSON</button>
-                <button id="btnSaveVaultOut" onclick="savePromptToVault()" class="bg-orange-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">💾 Vault</button>
-              </div>
-            </div>
-            <pre id="compiledOut" class="mono text-[11px] leading-relaxed max-h-60 overflow-auto whitespace-pre-wrap">Klik "Kompilasi &amp; Audit Prompt" untuk menghasilkan prompt siap pakai...</pre>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ==================== TAB 2: DATA PT RIIL & IMPOR CSV/JSON GROUNDING ==================== -->
-    <main id="tabData" class="hidden space-y-6">
-      <section class="grid lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-bold uppercase text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Diverging Bar • Data Bursa Riil (IDX &amp; Global)</span>
-              <h2 id="titlePtLive" class="text-sm font-extrabold text-slate-900 mt-1">Kinerja Harian 12 PT Industri (%)</h2>
-            </div>
-            <button onclick="loadMarketData()" class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg">↻ Refresh</button>
-          </div>
-          <div class="h-60"><canvas id="chartPtLive"></canvas></div>
-        </div>
-
-        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-extrabold text-slate-900">📂 Impor CSV / JSON ke Konteks Prompt</h2>
-            <button onclick="exportMarketCsv()" class="text-xs font-bold text-[#1E3A5F] hover:underline">⬇ CSV Bursa</button>
-          </div>
-          <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#1E3A5F] bg-slate-50 rounded-xl p-3 cursor-pointer text-center text-xs">
-            <span class="font-extrabold text-[#1E3A5F]">Pilih File CSV / JSON PT Anda</span>
-            <span class="text-[10px] text-slate-500">Uji dengan <span class="mono">vault-files\03_Dataset_PT_Grounding_CSV\data_pt_grounding_prompt_2026.csv</span></span>
-            <input type="file" accept=".csv,.json" class="hidden" onchange="importCsvForGrounding(event)" />
-          </label>
-          <div id="csvGroundInfo" class="hidden bg-sky-50 border border-sky-200 text-[#1E3A5F] text-[11px] font-semibold p-2.5 rounded-xl"></div>
-          <div class="h-44"><canvas id="chartCsvGrounding"></canvas></div>
-        </div>
-      </section>
-
-      <section class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-extrabold text-sm text-slate-900">Pilih PT Riil untuk Disuntikkan ke Prompt Builder</h3>
-          <div class="flex gap-2 no-print">
-            <input id="qPtSearch" placeholder="Cari emiten (BBCA, TLKM, Tesla, Samsung)..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs w-56" />
-            <button onclick="searchPt()" class="bg-[#1E3A5F] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl">🔍 Cari</button>
-          </div>
-        </div>
-        <div id="ptSearchOut" class="hidden flex flex-wrap gap-2 text-xs"></div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500">
-                <th class="py-2">Perusahaan / PT</th>
-                <th class="py-2">Pasar &amp; Sektor</th>
-                <th class="py-2 text-right">Harga Riil</th>
-                <th class="py-2 text-right">Setara IDR</th>
-                <th class="py-2 text-right">Harian</th>
-                <th class="py-2 text-right no-print">Grounding</th>
-              </tr>
-            </thead>
-            <tbody id="ptTable" class="divide-y divide-slate-100"></tbody>
+    <section class="grid-2">
+      <div class="card" style="--accent:var(--cyan)">
+        <h2>
+          <span>Kinerja Seluruh Industri &amp; Berbagai PT (IDX &amp; Global Riil)</span>
+          <select id="sectorFilter" style="width:auto;padding:6px 10px" onchange="renderMarkets()">
+            <option value="ALL">Semua 11 Sektor Industri</option>
+          </select>
+        </h2>
+        <div class="scroll-box">
+          <table>
+            <thead><tr><th>Simbol</th><th>Perusahaan / Indeks</th><th>Sektor Industri</th><th>Harga (id-ID)</th><th>Harian</th><th>Status</th></tr></thead>
+            <tbody id="marketTbody"></tbody>
           </table>
         </div>
-      </section>
-    </main>
-
-    <!-- ==================== TAB 3: PUSTAKA TEMPLATE PROMPT ==================== -->
-    <main id="tabLib" class="hidden space-y-5">
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-extrabold text-slate-900">Pustaka Master Template Prompt Standar PT Industri</h2>
-            <p class="text-xs text-slate-500">Klik "Muat ke Builder" untuk langsung memakai dan mengompilasi template.</p>
-          </div>
-          <button onclick="exportLibraryCsv()" class="bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">⬇ Export Pustaka CSV</button>
-        </div>
-        <div id="tplGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs"></div>
       </div>
-    </main>
 
-    <!-- ==================== TAB 4: FOLDER FILE KHUSUS (BRANKAS ADMIN) ==================== -->
-    <main id="tabVault" class="hidden space-y-6">
-      <div class="grid lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
-          <div>
-            <span class="mono text-[10px] font-bold text-[#1E3A5F] bg-sky-50 px-2 py-0.5 rounded">E:\Server\Projects\prompt-engineer-hub\vault-files</span>
-            <h2 class="text-base font-extrabold text-slate-900 mt-1">4 Folder File Khusus</h2>
-          </div>
-          <div id="vaultDirs" class="space-y-2 text-xs"></div>
-          <div id="vaultUploadBox" class="pt-3 border-t border-slate-200">
-            <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#1E3A5F] bg-slate-50 rounded-xl p-4 cursor-pointer text-center">
-              <span class="text-xs font-extrabold text-[#1E3A5F]">📂 Unggah File ke Folder Aktif</span>
-              <span class="text-[10px] text-slate-500">.CSV / .JSON / .MD / .TXT</span>
-              <input type="file" accept=".csv,.json,.txt,.md" class="hidden" onchange="uploadVault(event)" />
-            </label>
-          </div>
-          <div id="vaultReadOnly" class="hidden bg-orange-50 border border-orange-200 text-orange-800 text-xs p-3 rounded-xl">
-            Mode ANALYST: Unggah &amp; hapus file hanya untuk <strong>Role ADMIN</strong>.
-          </div>
-        </div>
-
-        <div class="lg:col-span-8 space-y-5">
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 id="vTitle" class="font-extrabold text-sm text-slate-900">📁 Folder</h3>
-              <span id="vCount" class="mono text-xs text-slate-500">0 file</span>
-            </div>
-            <div id="vFiles" class="space-y-2 text-xs"></div>
-          </div>
-          <div id="vPreview" class="hidden bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
-            <div class="flex items-center justify-between">
-              <h3 id="vPrevTitle" class="font-extrabold text-sm text-slate-900">Pratinjau</h3>
-              <button onclick="useVaultAsGrounding()" class="bg-[#1E3A5F] text-white text-xs font-bold px-3 py-1 rounded-lg">⚡ Jadikan Konteks Prompt</button>
-            </div>
-            <pre id="vPrevBody" class="mono text-[11px] bg-slate-950 text-emerald-300 p-3 rounded-xl max-h-44 overflow-auto whitespace-pre-wrap"></pre>
-          </div>
-          <div class="bg-slate-950 text-emerald-300 rounded-2xl p-4 space-y-2">
-            <div class="mono text-xs font-bold border-b border-slate-800 pb-1.5">ADMIN AUDIT TRAIL (APPEND-ONLY)</div>
-            <pre id="auditBox" class="mono text-[11px] max-h-36 overflow-auto whitespace-pre-wrap"></pre>
-          </div>
+      <div class="card" style="--accent:var(--emerald)">
+        <h2><span>Visualisasi Agregasi Kinerja Per Sektor Industri</span></h2>
+        <div id="sectorBars"></div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px">
+          <a class="chip" href="https://prompt-engineer-hub.vercel.app/" target="_blank" rel="noreferrer">Vercel Production</a>
+          <a class="chip" href="https://github.com/ghani24ep10007-spec" target="_blank" rel="noreferrer">GitHub: ghani24ep10007-spec</a>
+          <a class="chip" href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">Cloudflare Zero Trust</a>
+          <a class="chip" href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">Supabase Strict RLS</a>
         </div>
       </div>
-    </main>
+    </section>
 
-  </div>
+    <section class="grid-2">
+      <div class="card" style="--accent:var(--violet)">
+        <h2><span>Kurs Mata Uang Seluruh Negara terhadap Rupiah (id-ID)</span></h2>
+        <div class="toolbar">
+          <input id="fxSearch" placeholder="Cari mata uang (USD, JPY, EUR, SGD, SAR, GBP, CNY...)" oninput="renderFx()">
+        </div>
+        <div class="scroll-box">
+          <table>
+            <thead><tr><th>Kode</th><th>Per 1 USD</th><th>Konversi ke Rupiah (IDR)</th></tr></thead>
+            <tbody id="fxTbody"></tbody>
+          </table>
+        </div>
+      </div>
 
-  <script>
-    if (window.ChartDataLabels) Chart.register(ChartDataLabels);
-    Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
-    Chart.defaults.plugins.datalabels = { display: false };
+      <div class="card" style="--accent:var(--rose)" id="ownerPanel">
+        <h2><span>Kontrol Akses Pribadi Owner &amp; RBAC 7-Role (Supabase Allowlist)</span></h2>
+        <div id="ownerNotice" class="kpi-s" style="margin-bottom:10px">Hanya Owner Super Admin yang dapat memberi atau mencabut izin akses orang lain.</div>
+        <div id="ownerControls" style="display:none">
+          <div class="toolbar">
+            <input id="invEmail" placeholder="Email tamu yang diizinkan">
+            <input id="invName" placeholder="Nama lengkap">
+            <select id="invRole" style="width:auto"></select>
+            <button class="btn btn-accent" onclick="approveGuest()">Izinkan Akses</button>
+          </div>
+          <div id="invResult" class="kpi-s" style="margin-bottom:10px;color:#34d399"></div>
+        </div>
+        <div class="scroll-box">
+          <table>
+            <thead><tr><th>Role RBAC</th><th>Level</th><th>Izin Kewenangan</th></tr></thead>
+            <tbody id="rbacTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-    const K_TOKEN = 'pe_token_v1';
-    const K_TPL   = 'pe_templates_v1';
-    const K_VAULT = 'pe_vault_v1';
-    const K_AUDIT = 'pe_audit_v1';
+    <section class="card" style="--accent:linear-gradient(90deg,#10b981,#06b6d4,#6366f1,#f59e0b,#f43f5e,#ec4899)">
+      <h2>
+        <span>Visualisasi Eksekutif 1.000.000 Pesan Dinamis &bull; Semua 12 Warna Aksen</span>
+        <span class="chip" id="msgRangeInfo">Halaman 1 / 41.667 (1.000.000 Pesan)</span>
+      </h2>
+      <div class="accent-bar" id="accentBar"></div>
+      <div class="toolbar">
+        <input id="msgQuery" placeholder="Cari simbol, sektor, atau kata kunci di batch aktif..." onkeydown="if(event.key==='Enter') loadMessages(1)">
+        <input id="msgJump" type="number" min="1" max="1000000" placeholder="Lompat langsung ke pesan #1 - #1000000" style="max-width:290px" onkeydown="if(event.key==='Enter') jumpMessage()">
+        <button class="btn btn-ghost" onclick="loadMessages(1)">Filter</button>
+        <button class="btn btn-ghost" onclick="jumpMessage()">Lompat #</button>
+        <button class="btn btn-ghost" onclick="randomJump()">Acak 1 Juta</button>
+      </div>
+      <div class="msg-grid" id="msgGrid"></div>
+      <div class="pager">
+        <button class="btn btn-ghost" onclick="loadMessages(Math.max(1, app.msgPage - 1))">&laquo; Sebelumnya</button>
+        <span id="pagerMeta">-</span>
+        <button class="btn btn-ghost" onclick="loadMessages(app.msgPage + 1)">Berikutnya &raquo;</button>
+      </div>
+    </section>
+  </main>
+</div>
 
-    const ALL_MODS = ['/human','/expertmode','/academic','/TLDR','/deepdive','/simplify','/stepbystep','/zero-hallucination'];
-    const V_FOLDERS = [
-      { id: '01_Master_Prompt_Templates', desc: 'Blueprint Template Prompt Standar PT' },
-      { id: '02_Prompt_Output_Exports', desc: 'Hasil Kompilasi Prompt .MD / .JSON' },
-      { id: '03_Dataset_PT_Grounding_CSV', desc: 'Dataset CSV/JSON untuk Grounding Prompt' },
-      { id: '04_Admin_Credentials_Logs', desc: 'Audit Trail & Arsip Admin' }
-    ];
+<script>
+const fmtId = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
+const fmtInt = new Intl.NumberFormat("id-ID");
+const app = {
+  token: sessionStorage.getItem("peh_token") || "",
+  user: JSON.parse(sessionStorage.getItem("peh_user") || "null"),
+  roles: [],
+  market: null,
+  accent: "ALL",
+  msgPage: 1,
+  animOn: true
+};
 
-    let currentUser = null, selectedMods = ['/human','/expertmode','/academic','/TLDR','/deepdive','/zero-hallucination'];
-    let groundedPt = null, datasetSummary = '', lastCompiled = null, marketCache = null;
-    let activeVFolder = '01_Master_Prompt_Templates', prevVaultObj = null;
-    let chAudit = null, chPtLive = null, chCsvG = null;
-
-    function fmtId(n, dec = 1) {
-      if (n === null || n === undefined || isNaN(n)) return '-';
-      return Number(n).toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    }
-
-    function addAudit(ev, det) {
-      const arr = JSON.parse(localStorage.getItem(K_AUDIT) || '[]');
-      const who = currentUser ? (currentUser.username + ' [' + currentUser.role + ']') : 'SYS';
-      arr.unshift('[' + new Date().toLocaleString('id-ID') + '] ' + who + ' | ' + ev + ' -> ' + det);
-      localStorage.setItem(K_AUDIT, JSON.stringify(arr.slice(0, 60)));
-      const b = document.getElementById('auditBox');
-      if (b) b.textContent = arr.join('\n');
-    }
-
-    function fillCred(u, p) { document.getElementById('inUser').value = u; document.getElementById('inPass').value = p; }
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const err = document.getElementById('loginErr');
-      err.classList.add('hidden');
-      const res = await fetch('/api/auth?action=login', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: document.getElementById('inUser').value.trim(), password: document.getElementById('inPass').value })
-      });
-      const d = await res.json();
-      if (res.ok && d.status === 'success') {
-        localStorage.setItem(K_TOKEN, d.token);
-        currentUser = d.user;
-        addAudit('LOGIN', 'Autentikasi RBAC berhasil');
-        enterApp();
-      } else {
-        err.textContent = d.message || 'Login gagal.';
-        err.classList.remove('hidden');
-      }
-    });
-
-    async function checkSession() {
-      const tok = localStorage.getItem(K_TOKEN);
-      if (!tok) return;
-      try {
-        const d = await fetch('/api/auth?action=status', { headers: { Authorization: 'Bearer ' + tok } }).then(r => r.json());
-        if (d.authenticated && d.user) { currentUser = d.user; enterApp(); }
-      } catch {}
-    }
-
-    function logout() {
-      addAudit('LOGOUT', 'Sesi ditutup');
-      localStorage.removeItem(K_TOKEN);
-      currentUser = null;
-      document.getElementById('appView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
-    }
-
-    function enterApp() {
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('appView').classList.remove('hidden');
-      const isAdmin = currentUser && currentUser.role === 'ADMIN';
-      document.getElementById('roleBadge').textContent = 'ROLE: ' + currentUser.role;
-      document.getElementById('roleBadge').className = 'mono text-[10px] font-extrabold px-2.5 py-1 rounded-full ' + (isAdmin ? 'bg-[#1E3A5F] text-white' : 'bg-slate-200 text-slate-800');
-      document.getElementById('userLabel').textContent = currentUser.name;
-
-      document.getElementById('btnSaveTpl').classList.toggle('hidden', !isAdmin);
-      document.getElementById('btnSaveVaultOut').classList.toggle('hidden', !isAdmin);
-      document.getElementById('vaultUploadBox').classList.toggle('hidden', !isAdmin);
-      document.getElementById('vaultReadOnly').classList.toggle('hidden', isAdmin);
-
-      seedStores();
-      renderModChips();
-      renderLibrary();
-      renderVaultDirs();
-      renderVaultFiles();
-      compilePrompt();
-    }
-
-    function switchTab(t) {
-      const panels = { build: 'tabBuild', data: 'tabData', lib: 'tabLib', vault: 'tabVault' };
-      const btns   = { build: 'tBtnBuild', data: 'tBtnData', lib: 'tBtnLib', vault: 'tBtnVault' };
-      Object.keys(panels).forEach(k => {
-        document.getElementById(panels[k]).classList.toggle('hidden', k !== t);
-        document.getElementById(btns[k]).className = (k === t)
-          ? 'px-3 py-2 rounded-xl text-xs font-extrabold bg-[#1E3A5F] text-white'
-          : 'px-3 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-300 text-slate-700';
-      });
-      if (t === 'data' && !marketCache) loadMarketData();
-      if (t === 'lib') renderLibrary();
-      if (t === 'vault') renderVaultFiles();
-    }
-
-    function seedStores() {
-      if (!localStorage.getItem(K_TPL)) {
-        localStorage.setItem(K_TPL, JSON.stringify([
-          {
-            id: 't1', judul: 'Full-Stack Cloud & PowerShell 5.1 Blueprint', framework: 'GHANI-HARD-SPEC', standard: 'Enterprise Full-Stack Cloud & ISO 27001',
-            role: 'Senior Full-Stack Cloud Architect (Node 22 LTS, Vercel, Cloudflare, Supabase) & Windows PowerShell 5.1 DevOps Specialist',
-            objective: 'Bangun WebApp produksi terintegrasi data PT riil, login RBAC HMAC-SHA256, visualisasi eksekutif 1 warna aksen, dan skrip deploy 1-kali jalan tanpa error.',
-            constraints: 'Idempoten PowerShell 5.1 UTF-8 No-BOM, nol Drive C: bloat, Node 22.x LTS, verifikasi HTTP 200 nyata.'
-          },
-          {
-            id: 't2', judul: 'Rapat Direksi & Visualisasi Eksekutif (SCR)', framework: 'CO-STAR', standard: 'Storytelling with Data (Knaflic) & PMBOK',
-            role: 'Principal Business Intelligence & Corporate Finance Analyst',
-            objective: 'Susun analisis rapat direksi 10 menit dengan alur SCR (Situation-Complication-Resolution), action title, dan rekomendasi realokasi anggaran berbasis margin.',
-            constraints: 'Format angka Indonesia, batang mulai 0, gunakan data terverifikasi tanpa halusinasi, sertakan pembanding target.'
-          },
-          {
-            id: 't3', judul: 'Audit Keamanan WebApp OWASP & UU PDP', framework: 'RISEN', standard: 'OWASP Top 10 & UU PDP Indonesia',
-            role: 'Lead Application Security Engineer & IT Governance Auditor',
-            objective: 'Audit celah IDOR, SSRF, XSS, kebocoran .env, kebijakan RLS Supabase, dan HTTP Security Headers lalu keluarkan skrip remediasi otomatis.',
-            constraints: 'Klasifikasi risiko KRITIS/TINGGI/SEDANG, sertakan pengujian negatif, jangan bocorkan kredensial.'
+// Animasi Constellation Canvas ringan 60fps
+(function initCanvas() {
+  const c = document.getElementById("bgCanvas");
+  const ctx = c.getContext("2d");
+  let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+  window.addEventListener("resize", () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
+  const pts = Array.from({ length: 42 }, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45
+  }));
+  function tick() {
+    if (app.animOn) {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.fillStyle = "rgba(56,189,248,0.55)";
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 130) {
+            ctx.strokeStyle = `rgba(99,102,241,${0.18 * (1 - d / 130)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
-        ]));
-      }
-      if (!localStorage.getItem(K_VAULT)) {
-        localStorage.setItem(K_VAULT, JSON.stringify([
-          {
-            id: 'vf1', folder: '03_Dataset_PT_Grounding_CSV', name: 'data_pt_grounding_prompt_2026.csv', by: 'admin', date: new Date().toLocaleDateString('id-ID'),
-            content: 'Nama_PT;Kode;Sektor;Pendapatan_RpM;Margin_Pct\nNVIDIA Corporation;NVDA;Semikonduktor;1980000;55.1\nPT Bank Central Asia Tbk;BBCA.JK;Perbankan;108500;48.2\nPT Bank Rakyat Indonesia Tbk;BBRI.JK;Perbankan;196400;31.5\nPT Telkom Indonesia Tbk;TLKM.JK;Telekomunikasi;149200;16.4\nPT GoTo Gojek Tokopedia Tbk;GOTO.JK;Teknologi;15900;-18.4'
-          }
-        ]));
-      }
-    }
-
-    function renderModChips() {
-      document.getElementById('modChips').innerHTML = ALL_MODS.map(m => {
-        const on = selectedMods.includes(m);
-        return '<button type="button" onclick="toggleMod(\'' + m + '\')" class="mono text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ' +
-          (on ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100') + '">' + m + '</button>';
-      }).join('');
-    }
-
-    function toggleMod(m) {
-      if (selectedMods.includes(m)) selectedMods = selectedMods.filter(x => x !== m);
-      else selectedMods.push(m);
-      renderModChips();
-    }
-
-    async function compilePrompt() {
-      const payload = {
-        framework: document.getElementById('fFramework').value,
-        standard: document.getElementById('fStandard').value,
-        targetAi: document.getElementById('fTargetAi').value,
-        role: document.getElementById('fRole').value,
-        context: document.getElementById('fContext').value,
-        objective: document.getElementById('fObjective').value,
-        outputFormat: document.getElementById('fOutputFmt').value,
-        constraints: document.getElementById('fConstraints').value,
-        modifiers: selectedMods,
-        groundedPt,
-        datasetSummary
-      };
-
-      const res = await fetch('/api/prompt-engine', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const d = await res.json();
-      if (d.status !== 'success') return alert(d.message || 'Gagal kompilasi.');
-      lastCompiled = d;
-
-      document.getElementById('kpiScore').textContent = d.total_score + ' / 100';
-      document.getElementById('kpiGrade').textContent = 'Grade ' + d.grade;
-      document.getElementById('kpiTokens').textContent = d.estimated_tokens.toLocaleString('id-ID') + ' tok';
-      document.getElementById('kpiComplex').textContent = d.complexity + ' (' + d.char_count + ' kar)';
-      document.getElementById('compiledOut').textContent = d.compiled_prompt;
-      document.getElementById('suggestBox').innerHTML = '<strong>Rekomendasi Linter:</strong> ' + d.suggestions.join(' • ');
-
-      const sorted = d.dimensions.slice().sort((a, b) => b.score - a.score);
-      const weakest = sorted[sorted.length - 1];
-      document.getElementById('kpiWeak').textContent = weakest.score < 75 ? (weakest.key + ' (' + weakest.score + ')') : 'Semua Kuat (>=75)';
-      document.getElementById('titleAuditChart').textContent = 'Skor Rata-Rata ' + d.total_score + '/100 — Terkuat: ' + sorted[0].key + ' (' + sorted[0].score + ')';
-
-      if (chAudit) chAudit.destroy();
-      chAudit = new Chart(document.getElementById('chartAudit'), {
-        type: 'bar',
-        data: {
-          labels: sorted.map(x => x.key),
-          datasets: [{
-            data: sorted.map(x => x.score),
-            backgroundColor: sorted.map((x, i) => x.score < 75 ? '#EA580C' : (i === 0 ? '#1E3A5F' : '#CBD5E1')),
-            borderRadius: 5
-          }]
-        },
-        options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          layout: { padding: { right: 42 } },
-          plugins: {
-            legend: { display: false },
-            datalabels: { display: true, anchor: 'end', align: 'right', color: '#1E293B', font: { size: 10, weight: 'bold' } }
-          },
-          scales: { x: { beginAtZero: true, max: 100, display: false }, y: { grid: { display: false }, ticks: { color: '#1E293B', font: { size: 10, weight: '600' } } } }
         }
-      });
-
-      addAudit('COMPILE_PROMPT', d.framework + ' | Skor ' + d.total_score + '/100 | ' + d.estimated_tokens + ' tok');
+      }
     }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
 
-    document.getElementById('promptForm').addEventListener('submit', (e) => { e.preventDefault(); compilePrompt(); });
+function toggleAnim() {
+  app.animOn = !app.animOn;
+  document.getElementById("auroraLayer").style.display = app.animOn ? "block" : "none";
+  document.getElementById("bgCanvas").style.display = app.animOn ? "block" : "none";
+}
 
-    function copyCompiled() {
-      if (!lastCompiled) return;
-      navigator.clipboard.writeText(lastCompiled.compiled_prompt);
-      alert('Master Prompt tersalin ke Clipboard!');
-    }
+function authHeaders() {
+  return { "Content-Type": "application/json", "Authorization": "Bearer " + app.token };
+}
 
-    function exportPrompt(fmt) {
-      if (!lastCompiled) return;
-      if (fmt === 'md') downloadFile(lastCompiled.compiled_prompt, 'master_prompt_' + lastCompiled.framework.toLowerCase() + '.md', 'text/markdown;charset=utf-8;');
-      else downloadFile(JSON.stringify(lastCompiled, null, 2), 'master_prompt_audit.json', 'application/json');
-    }
+async function doLogin() {
+  const errBox = document.getElementById("loginErr");
+  errBox.style.display = "none";
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPass").value;
+  const pin = document.getElementById("loginPin").value.trim();
+  const res = await fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password, pin }) });
+  const data = await res.json();
+  if (!res.ok) {
+    errBox.textContent = data.error || "Akses ditolak.";
+    errBox.style.display = "block";
+    return;
+  }
+  app.token = data.token;
+  app.user = data.user;
+  app.roles = data.roles || [];
+  sessionStorage.setItem("peh_token", data.token);
+  sessionStorage.setItem("peh_user", JSON.stringify(data.user));
+  openDashboard();
+}
 
-    function savePromptToVault() {
-      if (!currentUser || currentUser.role !== 'ADMIN' || !lastCompiled) return;
-      const all = JSON.parse(localStorage.getItem(K_VAULT) || '[]');
-      const name = 'prompt_' + lastCompiled.framework.toLowerCase() + '_' + Date.now() + '.md';
-      all.unshift({ id: 'vf_' + Date.now(), folder: '02_Prompt_Output_Exports', name, by: currentUser.username, date: new Date().toLocaleDateString('id-ID'), content: lastCompiled.compiled_prompt });
-      localStorage.setItem(K_VAULT, JSON.stringify(all));
-      addAudit('SAVE_PROMPT_VAULT', name);
-      alert('Tersimpan ke Folder Vault: 02_Prompt_Output_Exports/' + name);
-    }
+function doLogout() {
+  sessionStorage.removeItem("peh_token");
+  sessionStorage.removeItem("peh_user");
+  location.reload();
+}
 
-    function saveCurrentToLibrary() {
-      if (!currentUser || currentUser.role !== 'ADMIN') return;
-      const judul = prompt('Nama Template Prompt:', 'Template ' + document.getElementById('fFramework').value);
-      if (!judul) return;
-      const list = JSON.parse(localStorage.getItem(K_TPL) || '[]');
-      list.unshift({
-        id: 't_' + Date.now(),
-        judul: judul.trim(),
-        framework: document.getElementById('fFramework').value,
-        standard: document.getElementById('fStandard').value,
-        role: document.getElementById('fRole').value,
-        objective: document.getElementById('fObjective').value,
-        constraints: document.getElementById('fConstraints').value
-      });
-      localStorage.setItem(K_TPL, JSON.stringify(list));
-      addAudit('SAVE_TEMPLATE', judul);
-      renderLibrary();
-      alert('Template tersimpan di Pustaka!');
-    }
+async function openDashboard() {
+  document.getElementById("vaultGate").style.display = "none";
+  document.getElementById("appShell").style.display = "block";
+  const authRes = await fetch("/api/auth", { headers: authHeaders() });
+  if (!authRes.ok) return doLogout();
+  const info = await authRes.json();
+  app.user = info.user;
+  app.roles = info.roles || [];
 
-    // ==================== TAB 2: DATA PT RIIL & CSV GROUNDING ====================
-    async function loadMarketData() {
-      const d = await fetch('/api/market?action=overview').then(r => r.json());
-      if (d.status !== 'success') return;
-      marketCache = d;
-      const comps = d.companies || [];
+  document.getElementById("userBadge").textContent = `${app.user.name} [${app.user.role}]`;
+  document.getElementById("kRole").textContent = app.user.role.toUpperCase();
 
-      document.getElementById('ptTable').innerHTML = comps.map((c, idx) => {
-        const up = (c.changePct || 0) >= 0;
-        return '<tr><td class="py-2"><div class="font-bold text-slate-900">' + c.name + '</div><div class="mono text-[10px] text-slate-400">' + c.symbol + '</div></td>' +
-          '<td class="py-2 text-slate-600">' + c.scope + ' • ' + c.sector + '</td>' +
-          '<td class="py-2 text-right mono font-bold">' + (c.price !== null ? (fmtId(c.price, 2) + ' ' + c.currency) : '-') + '</td>' +
-          '<td class="py-2 text-right mono text-slate-600">' + (c.priceIdr !== null ? ('Rp ' + Number(c.priceIdr).toLocaleString('id-ID')) : '-') + '</td>' +
-          '<td class="py-2 text-right mono font-bold ' + (up ? 'text-[#1E3A5F]' : 'text-orange-600') + '">' + (c.live ? ((up ? '+' : '') + fmtId(c.changePct, 2) + '%') : 'N/A') + '</td>' +
-          '<td class="py-2 text-right no-print"><button onclick="groundCompany(' + idx + ')" class="bg-[#1E3A5F] text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">Suntik ke Prompt</button></td></tr>';
-      }).join('');
+  document.getElementById("rbacTbody").innerHTML = app.roles.map((r) =>
+    `<tr><td><b>${r.id}</b><br><small style="color:var(--muted)">${r.label}</small></td><td>${r.level}</td><td style="font-size:0.72rem;color:var(--muted)">${r.perms.join(", ")}</td></tr>`
+  ).join("");
 
-      const live = comps.filter(c => c.live && c.changePct !== null).sort((a, b) => b.changePct - a.changePct);
-      if (live.length) document.getElementById('titlePtLive').textContent = live[0].name + ' memimpin kinerja harian (' + (live[0].changePct >= 0 ? '+' : '') + fmtId(live[0].changePct, 2) + '%)';
-      if (chPtLive) chPtLive.destroy();
-      chPtLive = new Chart(document.getElementById('chartPtLive'), {
-        type: 'bar',
-        data: { labels: live.map(c => c.symbol), datasets: [{ data: live.map(c => c.changePct), backgroundColor: live.map((c, i) => c.changePct < 0 ? '#EA580C' : (i === 0 ? '#1E3A5F' : '#CBD5E1')), borderRadius: 4 }] },
-        options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { left: 10, right: 48 } },
-          plugins: { legend: { display: false }, datalabels: { display: true, anchor: c => c.dataset.data[c.dataIndex] >= 0 ? 'end' : 'start', align: c => c.dataset.data[c.dataIndex] >= 0 ? 'right' : 'left', color: '#1E293B', font: { size: 10, weight: 'bold' }, formatter: v => (v >= 0 ? '+' : '') + fmtId(v, 2) + '%' } },
-          scales: { x: { grid: { color: '#F1F5F9' }, ticks: { color: '#64748B', callback: v => v + '%' } }, y: { grid: { display: false }, ticks: { color: '#1E293B', font: { size: 10, weight: '700' } } } }
-        }
-      });
-    }
+  if (app.user.isOwner) {
+    const sim = document.getElementById("roleSimSelect");
+    sim.style.display = "inline-block";
+    sim.innerHTML = app.roles.map((r) => `<option value="${r.id}" ${r.id === app.user.role ? "selected" : ""}>Preview Role: ${r.id}</option>`).join("");
+    document.getElementById("ownerControls").style.display = "block";
+    document.getElementById("invRole").innerHTML = app.roles.filter((r) => r.id !== "owner_super_admin").map((r) => `<option value="${r.id}">${r.label}</option>`).join("");
+    loadOwnerPanel();
+  }
+  await refreshAll(false);
+}
 
-    async function quickGroundBbca() {
-      if (!marketCache) await loadMarketData();
-      if (marketCache && marketCache.companies && marketCache.companies.length) groundCompany(0);
-    }
+async function simulateRole() {
+  const role = document.getElementById("roleSimSelect").value;
+  const res = await fetch("/api/access", { method: "POST", headers: authHeaders(), body: JSON.stringify({ action: "simulate_role", role }) });
+  const data = await res.json();
+  if (!res.ok) return alert(data.error);
+  app.token = data.token;
+  app.user = data.user;
+  sessionStorage.setItem("peh_token", data.token);
+  sessionStorage.setItem("peh_user", JSON.stringify(data.user));
+  openDashboard();
+}
 
-    function groundCompany(idx) {
-      const c = marketCache && marketCache.companies && marketCache.companies[idx];
-      if (!c) return;
-      groundedPt = c;
-      document.getElementById('kpiGroundPt').textContent = c.name + ' (' + c.symbol + ')';
-      document.getElementById('kpiGroundSub').textContent = (c.price || '-') + ' ' + c.currency + ' (' + (c.changePct || 0) + '%)';
-      document.getElementById('groundStatusBadge').textContent = 'GROUNDING: ' + c.symbol + ' LIVE';
-      document.getElementById('groundStatusBadge').className = 'mono text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-[#1E3A5F]';
-      addAudit('GROUND_LIVE_PT', c.name + ' (' + c.symbol + ')');
-      switchTab('build');
-      compilePrompt();
-    }
+async function loadOwnerPanel() {
+  const res = await fetch("/api/access", { headers: authHeaders() });
+  if (!res.ok) return;
+  const data = await res.json();
+  document.getElementById("kCloudStatus").textContent = data.supabaseConnected ? "Supabase Allowlist LIVE" : "Mode Kunci Pribadi Lokal/Vercel";
+  document.getElementById("ownerNotice").textContent = data.supabaseConnected
+    ? `Supabase terhubung. Total akun disetujui: ${data.allowlist.length}.`
+    : "Supabase Env belum diisi: saat ini 100% hanya Owner pribadi Anda yang dapat masuk.";
+}
 
-    async function searchPt() {
-      const q = document.getElementById('qPtSearch').value.trim(); if (!q) return;
-      const box = document.getElementById('ptSearchOut');
-      box.classList.remove('hidden'); box.innerHTML = 'Mencari...';
-      const d = await fetch('/api/market?action=search&q=' + encodeURIComponent(q)).then(r => r.json());
-      const res = d.results || [];
-      box.innerHTML = res.length
-        ? res.map(r => '<a href="https://finance.yahoo.com/quote/' + encodeURIComponent(r.symbol) + '" target="_blank" class="bg-slate-100 hover:bg-[#1E3A5F] hover:text-white px-2.5 py-1 rounded-lg font-semibold">' + r.name + ' (' + r.symbol + ')</a>').join('')
-        : '<span class="text-orange-600">Emiten tidak ditemukan.</span>';
-    }
+async function approveGuest() {
+  const email = document.getElementById("invEmail").value.trim();
+  const fullName = document.getElementById("invName").value.trim();
+  const role = document.getElementById("invRole").value;
+  const res = await fetch("/api/access", { method: "POST", headers: authHeaders(), body: JSON.stringify({ action: "approve_user", email, fullName, role }) });
+  const data = await res.json();
+  if (!res.ok) return alert(data.error);
+  document.getElementById("invResult").textContent = `Akses dibuat untuk ${data.email} (${data.role}) | Pass: ${data.tempPass} | PIN: ${data.tempPin}`;
+  loadOwnerPanel();
+}
 
-    function importCsvForGrounding(ev) {
-      const f = ev.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const text = String(r.result);
-        let pairs = [];
-        try {
-          if (f.name.toLowerCase().endsWith('.json')) {
-            const arr = JSON.parse(text);
-            const list = Array.isArray(arr) ? arr : [arr];
-            const keys = Object.keys(list[0] || {});
-            const numK = keys.find(k => typeof list[0][k] === 'number');
-            const lblK = keys.find(k => typeof list[0][k] === 'string') || keys[0];
-            if (numK) pairs = list.map(x => [String(x[lblK]).slice(0, 22), Number(x[numK])]);
-          } else {
-            const lines = text.split(/\r?\n/).filter(l => l.trim());
-            const delim = lines[0].split(';').length > lines[0].split(',').length ? ';' : ',';
-            const rows = lines.slice(1).map(l => l.split(delim).map(v => v.replace(/^"|"$/g, '').trim()));
-            const nIdx = rows[0].findIndex((v, i) => i > 0 && !isNaN(Number(v.replace(',', '.'))));
-            if (nIdx > 0) pairs = rows.map(x => [x[0].slice(0, 22), Number(x[nIdx].replace(',', '.'))]).filter(p => !isNaN(p[1]));
-          }
-          pairs = pairs.sort((a, b) => b[1] - a[1]).slice(0, 8);
-          datasetSummary = 'File: ' + f.name + ' | Top Data: ' + pairs.map(p => p[0] + '=' + p[1]).join('; ');
-          const info = document.getElementById('csvGroundInfo');
-          info.textContent = 'Konteks CSV aktif di Prompt Builder: ' + f.name + ' (' + pairs.length + ' entitas).';
-          info.classList.remove('hidden');
+async function refreshAll(force) {
+  const res = await fetch(force ? "/api/market?refresh=1" : "/api/market", { headers: authHeaders() });
+  if (res.status === 401) return doLogout();
+  const data = await res.json();
+  app.market = data;
 
-          if (chCsvG) chCsvG.destroy();
-          chCsvG = new Chart(document.getElementById('chartCsvGrounding'), {
-            type: 'bar',
-            data: { labels: pairs.map(p => p[0]), datasets: [{ data: pairs.map(p => p[1]), backgroundColor: pairs.map((p, i) => p[1] < 0 ? '#EA580C' : (i === 0 ? '#1E3A5F' : '#CBD5E1')), borderRadius: 4 }] },
-            options: {
-              indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 44 } },
-              plugins: { legend: { display: false }, datalabels: { display: true, anchor: 'end', align: 'right', color: '#1E293B', font: { size: 10, weight: 'bold' }, formatter: v => fmtId(v, 1) } },
-              scales: { x: { beginAtZero: true, display: false }, y: { grid: { display: false }, ticks: { color: '#1E293B', font: { size: 10 } } } }
-            }
-          });
-          addAudit('GROUND_CSV', f.name);
-        } catch (err) { alert('Gagal baca file: ' + err.message); }
-      };
-      r.readAsText(f);
-    }
+  const ihsg = data.markets.find((m) => m.symbol === "^JKSE");
+  const sp   = data.markets.find((m) => m.symbol === "^GSPC");
+  document.getElementById("kIhsg").textContent = ihsg?.price != null ? fmtId.format(ihsg.price) : "OFFLINE";
+  document.getElementById("kIhsgSub").textContent = ihsg?.changePct != null ? `Harian: ${ihsg.changePct >= 0 ? "+" : ""}${fmtId.format(ihsg.changePct)}% (${ihsg.status})` : "Menunggu pasar";
+  document.getElementById("kSp").textContent = sp?.price != null ? fmtId.format(sp.price) : "OFFLINE";
+  document.getElementById("kSpSub").textContent = sp?.changePct != null ? `Harian: ${sp.changePct >= 0 ? "+" : ""}${fmtId.format(sp.changePct)}% (${sp.status})` : "Menunggu pasar";
+  document.getElementById("kUsd").textContent = data.fx.idrPerUsd > 0 ? `Rp ${fmtId.format(data.fx.idrPerUsd)}` : "OFFLINE";
+  document.getElementById("kFxTot").textContent = `${fmtInt.format(data.fx.totalCountries)} mata uang negara (${data.fx.source})`;
 
-    function exportMarketCsv() {
-      if (!marketCache) return;
-      const rows = [['Symbol','Nama_PT','Pasar','Sektor','Harga','MataUang','Setara_IDR','Perubahan_Pct']];
-      marketCache.companies.forEach(c => rows.push([c.symbol, '"' + c.name + '"', c.scope, '"' + c.sector + '"', c.price ?? '', c.currency, c.priceIdr ?? '', c.changePct ?? '']));
-      downloadFile('\uFEFF' + rows.map(r => r.join(',')).join('\n'), 'data_pt_grounding_bursa.csv', 'text/csv;charset=utf-8;');
-    }
+  // Ticker Ribbon
+  const items = data.markets.map((m) => {
+    const cls = (m.changePct ?? 0) >= 0 ? "pos" : "neg";
+    const v = m.price != null ? fmtId.format(m.price) : "-";
+    const c = m.changePct != null ? `${m.changePct >= 0 ? "+" : ""}${fmtId.format(m.changePct)}%` : "N/A";
+    return `<span class="ticker-item"><b>${m.symbol}</b> ${v} <span class="${cls}">${c}</span></span>`;
+  }).join("");
+  document.getElementById("tickerTrack").innerHTML = items + items;
 
-    // ==================== TAB 3: PUSTAKA TEMPLATE ====================
-    function renderLibrary() {
-      const isAdmin = currentUser && currentUser.role === 'ADMIN';
-      const list = JSON.parse(localStorage.getItem(K_TPL) || '[]');
-      document.getElementById('tplGrid').innerHTML = list.map(t =>
-        '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between space-y-3">' +
-          '<div><div class="flex items-center justify-between gap-2"><span class="mono text-[10px] font-bold bg-[#1E3A5F] text-white px-2 py-0.5 rounded">' + t.framework + '</span><span class="text-[10px] text-slate-500">' + t.standard + '</span></div>' +
-          '<h3 class="font-extrabold text-sm text-slate-900 mt-2">' + t.judul + '</h3>' +
-          '<p class="text-[11px] text-slate-600 mt-1 line-clamp-3">' + t.objective + '</p></div>' +
-          '<div class="flex gap-1.5 pt-2 border-t border-slate-200">' +
-            '<button onclick="loadTemplate(\'' + t.id + '\')" class="flex-1 bg-[#1E3A5F] text-white font-bold py-1.5 rounded-lg">Muat ke Builder</button>' +
-            (isAdmin ? '<button onclick="delTemplate(\'' + t.id + '\')" class="px-2.5 bg-orange-100 text-orange-700 font-bold rounded-lg">✕</button>' : '') +
-          '</div></div>'
-      ).join('');
-    }
+  // Filter Sektor
+  const secSel = document.getElementById("sectorFilter");
+  const curSec = secSel.value || "ALL";
+  secSel.innerHTML = `<option value="ALL">Semua ${data.sectors.length} Sektor Industri</option>` +
+    data.sectors.map((s) => `<option value="${s.sector}">${s.sector} (${s.count})</option>`).join("");
+  secSel.value = curSec;
 
-    function loadTemplate(id) {
-      const t = JSON.parse(localStorage.getItem(K_TPL) || '[]').find(x => x.id === id);
-      if (!t) return;
-      document.getElementById('fFramework').value = t.framework;
-      document.getElementById('fRole').value = t.role;
-      document.getElementById('fObjective').value = t.objective;
-      document.getElementById('fConstraints').value = t.constraints;
-      switchTab('build');
-      compilePrompt();
-    }
+  // Bar Sektor SVG/CSS
+  const accentHex = Object.fromEntries(data.accents.map((a) => [a.key, a.hex]));
+  document.getElementById("sectorBars").innerHTML = data.sectors.map((s) => {
+    const pct = s.avgChangePct;
+    const width = pct != null ? Math.min(100, Math.max(10, Math.abs(pct) * 28 + 18)) : 8;
+    const col = accentHex[s.accent] || "#06b6d4";
+    const lbl = pct != null ? `${pct >= 0 ? "+" : ""}${fmtId.format(pct)}%` : "N/A";
+    return `<div class="sec-row"><span>${s.sector}</span><div class="bar-bg"><div class="bar-val" style="width:${width}%;background:${col}"></div></div><span style="text-align:right;font-weight:700;color:${col}">${lbl}</span></div>`;
+  }).join("");
 
-    function delTemplate(id) {
-      if (!currentUser || currentUser.role !== 'ADMIN') return;
-      localStorage.setItem(K_TPL, JSON.stringify(JSON.parse(localStorage.getItem(K_TPL) || '[]').filter(x => x.id !== id)));
-      addAudit('DEL_TEMPLATE', id);
-      renderLibrary();
-    }
+  // 12 Warna Aksen Bar
+  document.getElementById("accentBar").innerHTML =
+    `<button class="accent-pill ${app.accent === "ALL" ? "active" : ""}" style="--c:#38bdf8" onclick="setAccent('ALL')"><span class="dot"></span>Semua 12 Aksen (1.000.000)</button>` +
+    data.accents.map((a) => `<button class="accent-pill ${app.accent === a.key ? "active" : ""}" style="--c:${a.hex}" onclick="setAccent('${a.key}')"><span class="dot"></span>${a.name}</button>`).join("");
 
-    function exportLibraryCsv() {
-      const list = JSON.parse(localStorage.getItem(K_TPL) || '[]');
-      const rows = [['Judul','Framework','Standar','Role','Objective','Constraints']];
-      list.forEach(t => rows.push(['"' + t.judul + '"', t.framework, '"' + t.standard + '"', '"' + t.role + '"', '"' + t.objective + '"', '"' + t.constraints + '"']));
-      downloadFile('\uFEFF' + rows.map(r => r.join(',')).join('\n'), 'pustaka_prompt_enterprise.csv', 'text/csv;charset=utf-8;');
-    }
+  renderMarkets();
+  renderFx();
+  loadMessages(app.msgPage);
+}
 
-    // ==================== TAB 4: FOLDER FILE KHUSUS ====================
-    function renderVaultDirs() {
-      document.getElementById('vaultDirs').innerHTML = V_FOLDERS.map(f =>
-        '<button onclick="activeVFolder=\'' + f.id + '\';renderVaultDirs();renderVaultFiles()" class="w-full text-left p-3 rounded-xl border transition ' +
-        (activeVFolder === f.id ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200') + '">' +
-        '<div class="font-extrabold">📁 ' + f.id + '</div><div class="text-[10px] ' + (activeVFolder === f.id ? 'text-sky-200' : 'text-slate-500') + '">' + f.desc + '</div></button>'
-      ).join('');
-    }
+function renderMarkets() {
+  if (!app.market) return;
+  const sec = document.getElementById("sectorFilter").value;
+  const rows = app.market.markets.filter((m) => sec === "ALL" || m.sector === sec);
+  document.getElementById("marketTbody").innerHTML = rows.map((m) => {
+    const cls = (m.changePct ?? 0) >= 0 ? "pos" : "neg";
+    const p = m.price != null ? `${fmtId.format(m.price)} ${m.currency}` : "-";
+    const c = m.changePct != null ? `${m.changePct >= 0 ? "+" : ""}${fmtId.format(m.changePct)}%` : "-";
+    return `<tr><td><b>${m.symbol}</b></td><td>${m.name}</td><td>${m.sector}</td><td>${p}</td><td class="${cls}">${c}</td><td><span class="chip">${m.status}</span></td></tr>`;
+  }).join("");
+}
 
-    function renderVaultFiles() {
-      const isAdmin = currentUser && currentUser.role === 'ADMIN';
-      const items = JSON.parse(localStorage.getItem(K_VAULT) || '[]').filter(x => x.folder === activeVFolder);
-      document.getElementById('vTitle').textContent = '📁 ' + activeVFolder;
-      document.getElementById('vCount').textContent = items.length + ' file';
-      document.getElementById('vFiles').innerHTML = items.length
-        ? items.map(f =>
-          '<div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">' +
-            '<div><div class="font-bold text-slate-900">📄 ' + f.name + '</div><div class="text-[10px] text-slate-500">Oleh: ' + f.by + ' • ' + f.date + '</div></div>' +
-            '<div class="flex gap-1.5">' +
-              '<button onclick="viewVault(\'' + f.id + '\')" class="bg-[#1E3A5F] text-white font-bold px-2.5 py-1 rounded-lg">Lihat</button>' +
-              '<button onclick="dlVault(\'' + f.id + '\')" class="bg-slate-200 text-slate-800 font-bold px-2.5 py-1 rounded-lg">Unduh</button>' +
-              (isAdmin ? '<button onclick="delVault(\'' + f.id + '\')" class="bg-orange-100 text-orange-700 font-bold px-2.5 py-1 rounded-lg">Hapus</button>' : '') +
-            '</div></div>'
-        ).join('')
-        : '<div class="text-slate-400 py-4 text-center">Belum ada file di folder ini.</div>';
-    }
+function renderFx() {
+  if (!app.market) return;
+  const q = document.getElementById("fxSearch").value.trim().toUpperCase();
+  const rows = (app.market.fx.rates || []).filter((r) => !q || r.code.includes(q));
+  document.getElementById("fxTbody").innerHTML = rows.slice(0, 180).map((r) =>
+    `<tr><td><b>${r.code}</b></td><td>${fmtId.format(r.perUsd)}</td><td>Rp ${fmtId.format(r.inIdr)}</td></tr>`
+  ).join("") || `<tr><td colspan="3" style="color:var(--muted)">Data tidak tersedia.</td></tr>`;
+}
 
-    function uploadVault(ev) {
-      if (!currentUser || currentUser.role !== 'ADMIN') return;
-      const f = ev.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const all = JSON.parse(localStorage.getItem(K_VAULT) || '[]');
-        all.unshift({ id: 'vf_' + Date.now(), folder: activeVFolder, name: f.name, by: currentUser.username, date: new Date().toLocaleDateString('id-ID'), content: String(r.result) });
-        localStorage.setItem(K_VAULT, JSON.stringify(all));
-        addAudit('VAULT_UPLOAD', f.name + ' -> ' + activeVFolder);
-        renderVaultFiles();
-      };
-      r.readAsText(f);
-    }
+function setAccent(key) {
+  app.accent = key;
+  document.querySelectorAll(".accent-pill").forEach((el) => el.classList.remove("active"));
+  loadMessages(1);
+  if (app.market) {
+    document.getElementById("accentBar").innerHTML =
+      `<button class="accent-pill ${app.accent === "ALL" ? "active" : ""}" style="--c:#38bdf8" onclick="setAccent('ALL')"><span class="dot"></span>Semua 12 Aksen (1.000.000)</button>` +
+      app.market.accents.map((a) => `<button class="accent-pill ${app.accent === a.key ? "active" : ""}" style="--c:${a.hex}" onclick="setAccent('${a.key}')"><span class="dot"></span>${a.name}</button>`).join("");
+  }
+}
 
-    function viewVault(id) {
-      prevVaultObj = JSON.parse(localStorage.getItem(K_VAULT) || '[]').find(x => x.id === id);
-      if (!prevVaultObj) return;
-      document.getElementById('vPreview').classList.remove('hidden');
-      document.getElementById('vPrevTitle').textContent = '📄 ' + prevVaultObj.name;
-      document.getElementById('vPrevBody').textContent = prevVaultObj.content.slice(0, 2800);
-    }
+async function loadMessages(page = 1, jump = 0) {
+  app.msgPage = page;
+  const q = encodeURIComponent(document.getElementById("msgQuery").value.trim());
+  const url = `/api/messages?page=${page}&limit=24&accent=${app.accent}&q=${q}${jump ? "&jump=" + jump : ""}`;
+  const res = await fetch(url, { headers: authHeaders() });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    document.getElementById("msgGrid").innerHTML = `<div class="kpi-s">${err.error || "Role Anda tidak memiliki akses ke feed pesan."}</div>`;
+    return;
+  }
+  const data = await res.json();
+  app.msgPage = data.page;
+  document.getElementById("msgRangeInfo").textContent = `Hal ${fmtInt.format(data.page)} / ${fmtInt.format(data.totalPages)} (${fmtInt.format(data.totalFiltered)} Pesan)`;
+  document.getElementById("pagerMeta").textContent = `Semesta Aktif: ${fmtInt.format(data.totalUniverse)} Pesan Eksekutif | Aksen: ${data.accent.toUpperCase()}`;
+  document.getElementById("msgGrid").innerHTML = data.items.map((m, i) =>
+    `<div class="msg-card" style="--c:${m.accentHex};animation-delay:${Math.min(i * 18, 280)}ms">
+      <div class="msg-top"><span><b>${m.id}</b></span><span style="color:${m.accentHex};font-weight:700">${m.accentName}</span></div>
+      <div class="msg-title">${m.title}</div>
+      <div class="msg-body">${m.body}</div>
+      <div class="msg-metric">${m.metric}</div>
+    </div>`
+  ).join("");
+}
 
-    function useVaultAsGrounding() {
-      if (!prevVaultObj) return;
-      datasetSummary = 'Sumber Vault (' + prevVaultObj.name + '):\n' + prevVaultObj.content.slice(0, 800);
-      addAudit('VAULT_GROUNDING', prevVaultObj.name);
-      switchTab('build');
-      compilePrompt();
-    }
+function jumpMessage() {
+  const v = Number(document.getElementById("msgJump").value || 0);
+  if (v >= 1 && v <= 1000000) loadMessages(1, v);
+}
 
-    function dlVault(id) {
-      const f = JSON.parse(localStorage.getItem(K_VAULT) || '[]').find(x => x.id === id);
-      if (f) downloadFile(f.content, f.name, 'text/plain;charset=utf-8;');
-    }
+function randomJump() {
+  const rnd = Math.floor(Math.random() * 1000000) + 1;
+  document.getElementById("msgJump").value = rnd;
+  loadMessages(1, rnd);
+}
 
-    function delVault(id) {
-      if (!currentUser || currentUser.role !== 'ADMIN') return;
-      localStorage.setItem(K_VAULT, JSON.stringify(JSON.parse(localStorage.getItem(K_VAULT) || '[]').filter(x => x.id !== id)));
-      addAudit('VAULT_DELETE', id);
-      renderVaultFiles();
-    }
-
-    function downloadFile(content, filename, mime) {
-      const blob = new Blob([content], { type: mime });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
-    }
-
-    checkSession();
-  </script>
+if (app.token && app.user) openDashboard();
+</script>
 </body>
 </html>

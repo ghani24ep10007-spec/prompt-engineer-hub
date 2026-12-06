@@ -1,68 +1,71 @@
-const crypto = require("crypto");
+import {
+  sendJson, readJsonBody, envTrim, hashScrypt, timingSafeHexEqual,
+  signToken, verifyRequestAuth, supabaseRest, logAudit, RBAC_ROLES
+} from "../lib/core.js";
 
-const SECRET = process.env.PROMPT_AUTH_SECRET || "ghani-prompt-eng-hmac-2026-secret";
-
-const USERS = {
-  admin: {
-    password: process.env.PROMPT_ADMIN_PASS || "GhaniAdmin2026!",
-    role: "ADMIN",
-    name: "Rizqi Ghani Adinata (Lead Prompt Architect)",
-    permissions: ["COMPILE_PROMPT", "GROUND_LIVE_PT", "TEMPLATE_CRUD", "VAULT_WRITE", "VAULT_DELETE", "EXPORT", "AUDIT"]
-  },
-  analyst: {
-    password: process.env.PROMPT_ANALYST_PASS || "GhaniAnalyst2026!",
-    role: "ANALYST",
-    name: "Enterprise Prompt Analyst",
-    permissions: ["COMPILE_PROMPT", "GROUND_LIVE_PT", "EXPORT"]
-  }
-};
-
-function signToken(obj) {
-  const b64 = Buffer.from(JSON.stringify(obj)).toString("base64url");
-  const sig = crypto.createHmac("sha256", SECRET).update(b64).digest("base64url");
-  return b64 + "." + sig;
-}
-
-function verifyToken(token) {
-  if (!token || typeof token !== "string" || !token.includes(".")) return null;
-  const parts = token.split(".");
-  if (parts.length !== 2) return null;
-  const expected = crypto.createHmac("sha256", SECRET).update(parts[0]).digest("base64url");
-  const a = Buffer.from(parts[1]);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
-  try {
-    const data = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8"));
-    if (!data.exp || Date.now() > data.exp) return null;
-    return data;
-  } catch { return null; }
-}
-
-module.exports = async (req, res) => {
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
-  const action = (req.query && req.query.action) ? req.query.action : "status";
-
-  if (req.method === "GET" && action === "status") {
-    const h = req.headers.authorization || "";
-    const tok = h.startsWith("Bearer ") ? h.slice(7).trim() : "";
-    const user = verifyToken(tok);
-    return res.status(200).json({ status: "success", service: "prompt-eng-auth", authenticated: Boolean(user), user: user || null });
+export default async function handler(req, res) {
+  if (req.method === "GET") {
+    const auth = verifyRequestAuth(req);
+    if (!auth.ok) return sendJson(res, auth.status, { error: auth.error });
+    return sendJson(res, 200, { user: auth.user, roleDef: auth.roleDef, roles: RBAC_ROLES });
   }
 
-  if (req.method === "POST" && action === "login") {
-    let body = req.body;
-    if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
-    body = body || {};
-    const username = String(body.username || "").trim().toLowerCase();
-    const password = String(body.password || "");
-    const rec = USERS[username];
-    if (!rec || rec.password !== password) {
-      return res.status(401).json({ status: "error", message: "Username atau password tidak sesuai." });
+  if (req.method !== "POST") return sendJson(res, 405, { error: "Method tidak diizinkan." });
+
+  const ownerSecret = envTrim("OWNER_SECRET");
+  const ownerEmail  = envTrim("OWNER_EMAIL").toLowerCase();
+  const ownerSalt   = envTrim("OWNER_SALT");
+  const ownerHash   = envTrim("OWNER_PASS_HASH");
+  const ownerPin    = envTrim("OWNER_PIN");
+
+  if (!ownerSecret || !ownerHash) {
+    return sendJson(res, 503, { error: "Konfigurasi keamanan Owner belum aktif di Vercel Environment Variables." });
+  }
+
+  const body     = await readJsonBody(req);
+  const email    = String(body.email || "").trim().toLowerCase();
+  const password = String(body.password || "");
+  const pin      = String(body.pin || "").trim();
+
+  // 1. Cek Kredensial Pribadi Owner Super Admin
+  if (email === ownerEmail) {
+    const calcHash = hashScrypt(password, ownerSalt);
+    if (timingSafeHexEqual(calcHash, ownerHash) && timingSafeHexEqual(pin, ownerPin)) {
+      const payload = {
+        email: ownerEmail,
+        name: "Rizqi Ghani Adinata (Owner)",
+        role: "owner_super_admin",
+        isOwner: true,
+        exp: Date.now() + 8 * 3600 * 1000
+      };
+      const token = signToken(payload);
+      await logAudit(email, "owner_super_admin", "OWNER_LOGIN", "ALLOW");
+      return sendJson(res, 200, { token, user: payload, roles: RBAC_ROLES });
     }
-    const payload = { username, role: rec.role, name: rec.name, permissions: rec.permissions, iat: Date.now(), exp: Date.now() + 43200000 };
-    return res.status(200).json({ status: "success", token: signToken(payload), user: payload });
+    await logAudit(email, "owner_super_admin", "OWNER_LOGIN", "DENIED");
+    return sendJson(res, 401, { error: "Password atau PIN 6-digit Owner tidak cocok." });
   }
 
-  return res.status(400).json({ status: "error", message: "Action auth tidak valid." });
-};
+  // 2. Cek Pengguna Undangan yang Disetujui Owner di Supabase Allowlist
+  const q = `hub_access_allowlist?email=eq.${encodeURIComponent(email)}&is_approved_by_owner=eq.true&revoked_at=is.null&select=*`;
+  const sb = await supabaseRest(q, "GET");
+  if (sb.configured && sb.ok && Array.isArray(sb.data) && sb.data.length > 0) {
+    const u = sb.data[0];
+    const calcHash = hashScrypt(password, u.pass_salt);
+    if (timingSafeHexEqual(calcHash, u.pass_hash) && timingSafeHexEqual(pin, u.pin_code)) {
+      const payload = {
+        email: u.email,
+        name: u.full_name,
+        role: u.role,
+        isOwner: false,
+        exp: Date.now() + 4 * 3600 * 1000
+      };
+      const token = signToken(payload);
+      await logAudit(u.email, u.role, "INVITED_LOGIN", "ALLOW");
+      return sendJson(res, 200, { token, user: payload, roles: RBAC_ROLES });
+    }
+  }
+
+  await logAudit(email || "anonymous", "UNAUTHORIZED", "LOGIN_BLOCKED", "DENIED");
+  return sendJson(res, 401, { error: "Akses Ditolak. Hanya Owner atau akun yang disetujui Owner yang diizinkan masuk." });
+}

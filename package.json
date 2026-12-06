@@ -1,8 +1,13 @@
 {
   "name": "prompt-engineer-hub",
-  "version": "1.0.0",
+  "version": "8.0.0",
+  "type": "module",
   "private": true,
   "engines": {
     "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs"
   }
 }
