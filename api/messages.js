@@ -28,8 +28,7 @@ export default async function handler(req, res) {
   }
 
   const items = [];
-  let cursor = startRank;
-  let scanned = 0;
+  let cursor = startRank, scanned = 0;
   const maxScan = q ? 800 : limit;
 
   while (items.length < limit && scanned < maxScan) {
@@ -39,8 +38,7 @@ export default async function handler(req, res) {
     if (!q || msg.title.toLowerCase().includes(q) || msg.body.toLowerCase().includes(q) || msg.id.toLowerCase().includes(q) || msg.sector.toLowerCase().includes(q)) {
       items.push(msg);
     }
-    cursor++;
-    scanned++;
+    cursor++; scanned++;
   }
 
   return sendJson(res, 200, {

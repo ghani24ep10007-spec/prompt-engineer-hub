@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prompt Engineer Hub | Private Executive Market &amp; 1.000.000 Messages</title>
+<title>Prompt Engineer Hub v9.0 | Studio /no-hallucination + IDX/Global + 1.000.000 Pesan</title>
 <style>
   :root {
-    --bg: #040712; --surface: rgba(15, 23, 42, 0.72); --border: rgba(148, 163, 184, 0.16);
+    --bg: #040712; --surface: rgba(13, 20, 38, 0.78); --border: rgba(148, 163, 184, 0.17);
     --text: #f8fafc; --muted: #94a3b8;
     --emerald: #10b981; --cyan: #06b6d4; --indigo: #6366f1; --amber: #f59e0b;
     --rose: #f43f5e; --violet: #8b5cf6; --teal: #14b8a6; --sky: #0ea5e9;
@@ -18,63 +18,54 @@
   .aurora {
     position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(90px); opacity: 0.42;
     background:
-      radial-gradient(circle at 20% 25%, rgba(6,182,212,0.55), transparent 40%),
-      radial-gradient(circle at 80% 30%, rgba(139,92,246,0.50), transparent 42%),
-      radial-gradient(circle at 50% 80%, rgba(16,185,129,0.45), transparent 45%);
+      radial-gradient(circle at 20% 20%, rgba(6,182,212,0.55), transparent 40%),
+      radial-gradient(circle at 80% 25%, rgba(139,92,246,0.50), transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(16,185,129,0.45), transparent 45%);
     animation: auroraFloat 18s ease-in-out infinite alternate;
   }
-  @keyframes auroraFloat {
-    0% { transform: translate3d(-2%, -2%, 0) scale(1); }
-    100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
-  }
+  @keyframes auroraFloat { 0% { transform: translate3d(-2%,-2%,0) scale(1); } 100% { transform: translate3d(3%,2%,0) scale(1.08); } }
   @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-  @keyframes pulseRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(6,182,212,0.45); } 50% { box-shadow: 0 0 0 14px rgba(6,182,212,0); } }
+  @keyframes pulseRing { 0%,100% { box-shadow: 0 0 0 0 rgba(6,182,212,0.45); } 50% { box-shadow: 0 0 0 14px rgba(6,182,212,0); } }
 
-  /* OWNER-ONLY VAULT LOCK SCREEN */
-  #vaultGate {
-    position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
-  }
+  /* OWNER VAULT LOCK */
+  #vaultGate { position: relative; z-index: 10; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
   .vault-card {
-    width: 100%; max-width: 440px; padding: 34px 28px; border-radius: 22px;
-    background: rgba(9, 14, 30, 0.84); border: 1px solid rgba(56, 189, 248, 0.28);
-    backdrop-filter: blur(20px); box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
-    animation: fadeUp 0.6s ease both;
+    width: 100%; max-width: 450px; padding: 34px 28px; border-radius: 22px;
+    background: rgba(9, 14, 30, 0.88); border: 1px solid rgba(56,189,248,0.3);
+    backdrop-filter: blur(20px); box-shadow: 0 25px 80px rgba(0,0,0,0.72); animation: fadeUp 0.55s ease both;
   }
   .shield-orb {
     width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; position: relative;
     display: grid; place-items: center; background: radial-gradient(circle, rgba(6,182,212,0.28), rgba(15,23,42,0.9));
     border: 2px solid var(--cyan); animation: pulseRing 2.6s infinite;
   }
-  .shield-orb::after {
-    content: ""; position: absolute; inset: -8px; border-radius: 50%;
-    border: 1.5px dashed rgba(139,92,246,0.7); animation: spinSlow 14s linear infinite;
-  }
-  .vault-card h1 { text-align: center; font-size: 1.28rem; letter-spacing: 0.03em; background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .shield-orb::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1.5px dashed rgba(139,92,246,0.75); animation: spinSlow 14s linear infinite; }
+  .vault-card h1 { text-align: center; font-size: 1.26rem; background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .vault-sub { text-align: center; font-size: 0.78rem; color: var(--muted); margin: 6px 0 20px; line-height: 1.45; }
-  .field { margin-bottom: 12px; }
+  .field { margin-bottom: 11px; }
   .field label { display: block; font-size: 0.74rem; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
-  .field input, select {
-    width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border);
-    background: rgba(2, 6, 23, 0.85); color: var(--text); font-size: 0.86rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(2,6,23,0.86); color: var(--text); font-size: 0.84rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .field input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(6,182,212,0.2); }
+  input:focus, select:focus, textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(6,182,212,0.18); }
   .btn {
-    border: 0; border-radius: 11px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 0.84rem;
-    transition: transform 0.18s, filter 0.18s, box-shadow 0.2s;
+    border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 0.8rem;
+    transition: transform 0.16s, filter 0.16s;
   }
-  .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-  .btn-primary { width: 100%; background: linear-gradient(135deg, #06b6d4, #6366f1, #10b981); color: #030712; box-shadow: 0 10px 28px rgba(6,182,212,0.3); }
-  .btn-ghost { background: rgba(30,41,59,0.75); color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn-primary { width: 100%; padding: 11px 16px; background: linear-gradient(135deg, #06b6d4, #6366f1, #10b981); color: #030712; }
+  .btn-emerald { background: linear-gradient(135deg, #10b981, #06b6d4); color: #022c22; }
+  .btn-ghost { background: rgba(30,41,59,0.78); color: var(--text); border: 1px solid var(--border); }
   .btn-accent { background: linear-gradient(135deg, #f59e0b, #f43f5e); color: #fff; }
-  .err-box { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.45); color: #fda4af; font-size: 0.78rem; display: none; }
-  .vault-links { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; background: rgba(30,41,59,0.75); border: 1px solid var(--border); color: #cbd5e1; text-decoration: none; }
+  .err-box { margin-top: 12px; padding: 10px; border-radius: 10px; background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.45); color: #fda4af; font-size: 0.78rem; display: none; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; background: rgba(30,41,59,0.8); border: 1px solid var(--border); color: #cbd5e1; text-decoration: none; }
 
-  /* MAIN EXECUTIVE DASHBOARD */
-  #appShell { position: relative; z-index: 5; display: none; padding-bottom: 48px; }
-  .ticker-bar { overflow: hidden; white-space: nowrap; background: rgba(2,6,23,0.9); border-bottom: 1px solid var(--border); padding: 8px 0; font-size: 0.76rem; }
+  /* DASHBOARD SHELL */
+  #appShell { position: relative; z-index: 5; display: none; padding-bottom: 56px; }
+  .ticker-bar { overflow: hidden; white-space: nowrap; background: rgba(2,6,23,0.92); border-bottom: 1px solid var(--border); padding: 8px 0; font-size: 0.76rem; }
   .ticker-track { display: inline-block; animation: tickerScroll 48s linear infinite; }
   .ticker-item { display: inline-block; margin: 0 18px; }
   .pos { color: var(--emerald); font-weight: 700; }
@@ -82,100 +73,99 @@
 
   header.topbar {
     position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
-    background: rgba(4, 7, 18, 0.82); border-bottom: 1px solid var(--border);
-    padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    background: rgba(4,7,18,0.86); border-bottom: 1px solid var(--border);
+    padding: 13px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   }
-  .brand-title { font-size: 1.08rem; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #34d399, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .brand-meta { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
-  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .brand-title { font-size: 1.06rem; font-weight: 800; background: linear-gradient(90deg, #38bdf8, #34d399, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .brand-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 
-  .wrap { max-width: 1460px; margin: 0 auto; padding: 20px; display: grid; gap: 18px; }
-  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+  .wrap { max-width: 1460px; margin: 0 auto; padding: 18px; display: grid; gap: 18px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 13px; }
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
-    backdrop-filter: blur(14px); position: relative; overflow: hidden;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    animation: fadeUp 0.5s ease both;
+    backdrop-filter: blur(14px); position: relative; overflow: hidden; animation: fadeUp 0.45s ease both;
   }
-  .card:hover { transform: translateY(-3px); border-color: var(--accent, var(--cyan)); box-shadow: 0 14px 36px rgba(0,0,0,0.38); }
-  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent, linear-gradient(90deg, #06b6d4, #8b5cf6)); }
-  .kpi-l { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .kpi-v { font-size: 1.52rem; font-weight: 800; margin: 6px 0 4px; }
-  .kpi-s { font-size: 0.75rem; color: var(--muted); }
+  .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent, linear-gradient(90deg,#06b6d4,#8b5cf6)); }
+  .kpi-l { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi-v { font-size: 1.46rem; font-weight: 800; margin: 5px 0 3px; }
+  .kpi-s { font-size: 0.74rem; color: var(--muted); }
 
-  .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
   @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
-
   h2 { font-size: 0.98rem; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-  .scroll-box { max-height: 360px; overflow-y: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-  th, td { padding: 8px 9px; border-bottom: 1px solid rgba(148,163,184,0.12); text-align: left; }
-  th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: #0b1120; }
 
-  .sec-row { display: grid; grid-template-columns: 165px 1fr 68px; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 0.78rem; }
-  .bar-bg { height: 11px; border-radius: 999px; background: rgba(30,41,59,0.9); overflow: hidden; }
-  .bar-val { height: 100%; border-radius: 999px; transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  /* PROMPT STUDIO */
+  .bp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .bp-item {
+    text-align: left; background: rgba(7,12,26,0.86); border: 1px solid var(--border); border-left: 3px solid var(--c, #06b6d4);
+    border-radius: 10px; padding: 9px 11px; color: var(--text); cursor: pointer; transition: transform 0.15s, border-color 0.2s;
+  }
+  .bp-item:hover { transform: translateY(-2px); border-color: var(--c, #06b6d4); }
+  .bp-item.active { background: rgba(30,41,59,0.95); border-color: var(--c, #06b6d4); box-shadow: 0 0 14px rgba(6,182,212,0.22); }
+  .bp-cat { font-size: 0.67rem; font-weight: 700; color: var(--c, #38bdf8); text-transform: uppercase; }
+  .bp-ttl { font-size: 0.78rem; font-weight: 700; margin-top: 2px; line-height: 1.3; }
+  .prompt-out {
+    min-height: 320px; font-family: "Cascadia Code", Consolas, monospace; font-size: 0.79rem; line-height: 1.5;
+    background: #020617; border: 1px solid rgba(56,189,248,0.32); color: #e2e8f0; resize: vertical;
+  }
+  .ai-launch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
-  /* 12 ACCENT COLOR PILLS + 1.000.000 MESSAGES GRID */
-  .accent-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .scroll-box { max-height: 340px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+  th, td { padding: 8px; border-bottom: 1px solid rgba(148,163,184,0.12); text-align: left; }
+  th { color: var(--muted); position: sticky; top: 0; background: #0b1120; }
+  .sec-row { display: grid; grid-template-columns: 160px 1fr 66px; align-items: center; gap: 9px; margin-bottom: 8px; font-size: 0.77rem; }
+  .bar-bg { height: 10px; border-radius: 999px; background: rgba(30,41,59,0.9); overflow: hidden; }
+  .bar-val { height: 100%; border-radius: 999px; transition: width 0.7s ease; }
+
+  .accent-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
   .accent-pill {
-    border: 1px solid var(--border); background: rgba(15,23,42,0.85); color: #e2e8f0;
-    padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s, box-shadow 0.2s;
+    border: 1px solid var(--border); background: rgba(15,23,42,0.86); color: #e2e8f0;
+    padding: 5px 10px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
   }
-  .accent-pill:hover { transform: scale(1.04); }
-  .accent-pill.active { border-color: var(--c, #fff); box-shadow: 0 0 14px var(--c, rgba(255,255,255,0.35)); background: rgba(30,41,59,0.95); }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, #06b6d4); }
-
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .toolbar input { flex: 1; min-width: 170px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(2,6,23,0.8); color: var(--text); font-size: 0.82rem; }
-  .msg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 11px; }
+  .accent-pill.active { border-color: var(--c, #fff); box-shadow: 0 0 12px var(--c, rgba(255,255,255,0.3)); background: rgba(30,41,59,0.95); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, #06b6d4); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 11px; }
+  .toolbar input { flex: 1; min-width: 165px; }
+  .msg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
   .msg-card {
-    background: rgba(7, 12, 26, 0.86); border: 1px solid rgba(148,163,184,0.14);
-    border-left: 4px solid var(--c, #06b6d4); border-radius: 12px; padding: 12px 13px;
-    animation: fadeUp 0.35s ease both; transition: transform 0.2s, border-color 0.2s;
+    background: rgba(7,12,26,0.88); border: 1px solid rgba(148,163,184,0.14); border-left: 4px solid var(--c, #06b6d4);
+    border-radius: 11px; padding: 11px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
   }
-  .msg-card:hover { transform: translateY(-2px); border-color: var(--c, #06b6d4); }
-  .msg-top { display: flex; justify-content: space-between; font-size: 0.69rem; color: var(--muted); margin-bottom: 5px; }
-  .msg-title { font-size: 0.83rem; font-weight: 700; margin-bottom: 5px; line-height: 1.35; }
-  .msg-body { font-size: 0.75rem; color: var(--muted); line-height: 1.45; }
-  .msg-metric { margin-top: 7px; font-size: 0.77rem; font-weight: 800; color: var(--c, #06b6d4); }
-  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.8rem; }
+  .msg-top { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); }
+  .msg-title { font-size: 0.81rem; font-weight: 700; line-height: 1.35; }
+  .msg-body { font-size: 0.74rem; color: var(--muted); line-height: 1.42; }
+  .msg-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 4px; }
+  .msg-metric { font-size: 0.75rem; font-weight: 800; color: var(--c, #06b6d4); }
+  .mini-btn { border: 1px solid var(--border); background: rgba(30,41,59,0.8); color: #e2e8f0; border-radius: 7px; padding: 4px 8px; font-size: 0.67rem; font-weight: 700; cursor: pointer; }
+  .mini-btn:hover { border-color: var(--cyan); color: #38bdf8; }
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 13px; font-size: 0.79rem; }
+  .toast { position: fixed; right: 20px; bottom: 20px; z-index: 99; padding: 11px 16px; border-radius: 12px; background: #059669; color: #fff; font-weight: 700; font-size: 0.82rem; box-shadow: 0 10px 30px rgba(0,0,0,0.45); display: none; }
 </style>
 </head>
 <body>
 <div class="aurora" id="auroraLayer"></div>
 <canvas id="bgCanvas"></canvas>
+<div class="toast" id="toastBox">Tersalin ke clipboard!</div>
 
-<!-- GERBANG PRIBADI OWNER-ONLY (ZERO-TRUST) -->
+<!-- GERBANG BRANKAS OWNER-ONLY -->
 <section id="vaultGate">
   <div class="vault-card">
     <div class="shield-orb">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        <path d="M9 12l2 2 4-4"/>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
       </svg>
     </div>
-    <h1>PRIVATE EXECUTIVE VAULT</h1>
-    <p class="vault-sub">
-      <strong>prompt-engineer-hub.vercel.app</strong> terkunci secara pribadi.<br>
-      Akses dibatasi khusus Owner &amp; akun berizin RBAC (ISO 27001).
-    </p>
-    <div class="field">
-      <label>Email Owner / Akun Berizin</label>
-      <input id="loginEmail" type="email" placeholder="rizqighani@rizqighaniadinata.my.id" autocomplete="username">
-    </div>
-    <div class="field">
-      <label>Master Password</label>
-      <input id="loginPass" type="password" placeholder="Masukkan Master Password" autocomplete="current-password">
-    </div>
-    <div class="field">
-      <label>PIN Keamanan 6 Digit</label>
-      <input id="loginPin" type="password" maxlength="6" placeholder="6 Digit PIN Owner">
-    </div>
-    <button class="btn btn-primary" onclick="doLogin()">BUKA BRANKAS EKSEKUTIF</button>
+    <h1>PRIVATE PROMPT &amp; MARKET VAULT</h1>
+    <p class="vault-sub"><strong>prompt-engineer-hub.vercel.app</strong> terkunci pribadi.<br>Khusus Owner &amp; akun berizin RBAC (ISO 27001 Zero-Trust).</p>
+    <div class="field"><label>Email Owner / Akun Berizin</label><input id="loginEmail" type="email" placeholder="rizqighani@rizqighaniadinata.my.id"></div>
+    <div class="field"><label>Master Password</label><input id="loginPass" type="password" placeholder="Masukkan Master Password"></div>
+    <div class="field"><label>PIN Keamanan 6 Digit</label><input id="loginPin" type="password" maxlength="6" placeholder="6 Digit PIN Owner" onkeydown="if(event.key==='Enter') doLogin()"></div>
+    <button class="btn btn-primary" onclick="doLogin()">BUKA BRANKAS PRIBADI</button>
     <div id="loginErr" class="err-box"></div>
-    <div class="vault-links">
+    <div style="margin-top:15px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px">
       <a class="chip" href="https://github.com/ghani24ep10007-spec" target="_blank" rel="noreferrer">GitHub Spec</a>
       <span class="chip">Vercel Serverless</span>
       <span class="chip">Cloudflare Zero Trust</span>
@@ -184,13 +174,13 @@
   </div>
 </section>
 
-<!-- COMMAND CENTER EKSEKUTIF (TERBUKA HANYA PASCA VERIFIKASI SERVER) -->
+<!-- COMMAND CENTER v9.0 -->
 <div id="appShell">
   <div class="ticker-bar"><div class="ticker-track" id="tickerTrack">Memuat ticker pasar riil IDX &amp; Global...</div></div>
   <header class="topbar">
     <div>
-      <div class="brand-title">PROMPT ENGINEER HUB v8.0 &bull; EXECUTIVE MARKET INTELLIGENCE</div>
-      <div class="brand-meta">Data Pasar Riil IDX &amp; Global &bull; 1.000.000 Pesan 12 Aksen &bull; RBAC 7-Role &bull; Vercel + Cloudflare + Supabase + GitHub</div>
+      <div class="brand-title">PROMPT ENGINEER HUB v9.0 &bull; STUDIO /NO-HALLUCINATION + IDX/GLOBAL</div>
+      <div class="brand-meta">12 Cetak Biru Prompt &bull; 8 Adaptor AI Dunia &bull; 1.000.000 Pesan 12 Aksen &bull; RBAC 7-Role Owner-Only</div>
     </div>
     <div class="top-actions">
       <span class="chip" id="userBadge">-</span>
@@ -202,55 +192,122 @@
   </header>
 
   <main class="wrap">
+    <!-- KPI BAR -->
     <section class="kpi-row">
-      <div class="card" style="--accent:var(--emerald)">
-        <div class="kpi-l">IHSG (^JKSE) Live</div>
-        <div class="kpi-v" id="kIhsg">...</div>
-        <div class="kpi-s" id="kIhsgSub">Menarik data Yahoo Finance...</div>
+      <div class="card" style="--accent:var(--cyan)">
+        <div class="kpi-l">Studio /promptengineer</div>
+        <div class="kpi-v">12 Tujuan &bull; 8 AI</div>
+        <div class="kpi-s">1-Klik Salin /no-hallucination</div>
       </div>
-      <div class="card" style="--accent:var(--indigo)">
-        <div class="kpi-l">S&amp;P 500 (^GSPC) Global</div>
-        <div class="kpi-v" id="kSp">...</div>
-        <div class="kpi-s" id="kSpSub">Benchmark Amerika Serikat</div>
+      <div class="card" style="--accent:var(--emerald)">
+        <div class="kpi-l">IHSG (^JKSE) Riil</div>
+        <div class="kpi-v" id="kIhsg">...</div>
+        <div class="kpi-s" id="kIhsgSub">Sumber: Yahoo Finance</div>
       </div>
       <div class="card" style="--accent:var(--violet)">
-        <div class="kpi-l">Kurs USD / IDR Live</div>
+        <div class="kpi-l">Kurs USD / IDR Riil</div>
         <div class="kpi-v" id="kUsd">...</div>
-        <div class="kpi-s" id="kFxTot">Memuat kurs seluruh negara...</div>
+        <div class="kpi-s" id="kFxTot">Seluruh negara</div>
       </div>
       <div class="card" style="--accent:var(--amber)">
         <div class="kpi-l">Ruang Pesan Eksekutif</div>
         <div class="kpi-v">1.000.000</div>
-        <div class="kpi-s">12 Warna Aksen &bull; Dinamis Serverless</div>
+        <div class="kpi-s">12 Warna Aksen &bull; Dinamis</div>
       </div>
       <div class="card" style="--accent:var(--pink)">
-        <div class="kpi-l">Keamanan &amp; RBAC Aktif</div>
+        <div class="kpi-l">Sesi RBAC Terkunci</div>
         <div class="kpi-v" id="kRole">-</div>
         <div class="kpi-s" id="kCloudStatus">Owner-Only Gate Aktif</div>
       </div>
     </section>
 
+    <!-- STUDIO /PROMPTENGINEER ANTI-HALUSINASI (FITUR INTI v9.0) -->
+    <section class="card" style="--accent:linear-gradient(90deg,#06b6d4,#10b981,#6366f1,#f59e0b)">
+      <h2>
+        <span>Studio /promptengineer Anti-Halusinasi &bull; Tinggal Salin &amp; Tempel ke Semua AI Dunia</span>
+        <span class="chip" id="promptMeta">Siap Kompilasi Prompt Presisi</span>
+      </h2>
+      <div class="bp-grid" id="bpGrid"></div>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label>1. Pilih Target AI di Dunia (Adaptor Format Otomatis)</label>
+            <select id="pAiSelect" onchange="compilePrompt()"></select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="field">
+              <label>2. Kedalaman Analisis (Tanpa Tag Konflik)</label>
+              <select id="pDepth" onchange="compilePrompt()">
+                <option value="deepdive">Deep-Dive Teknis Presisi</option>
+                <option value="executive">Ringkas Eksekutif Direksi (&lt; 2 mnt)</option>
+                <option value="code">Artefak Produksi 1-Kali Jalan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>3. Bahasa Output</label>
+              <select id="pLang" onchange="compilePrompt()">
+                <option value="id">Bahasa Indonesia (Format id-ID)</option>
+                <option value="en">English (Global Executive)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>4. Tugas Spesifik / Pertanyaan Anda</label>
+            <input id="pTopic" placeholder="Contoh: Bandingkan margin & valuasi BBCA, BBRI, BMRI vs risiko kurs USD/IDR Q1 2027">
+          </div>
+          <div class="field">
+            <label>5. Konteks Tambahan / Data Mentah (Opsional)</label>
+            <textarea id="pCtx" rows="3" placeholder="Tempel data perusahaan, error log, atau batasan khusus proyek Anda..."></textarea>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px">
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:0.8rem;cursor:pointer">
+              <input id="pInjectMkt" type="checkbox" checked style="width:auto" onchange="compilePrompt()">
+              Suntikkan Data Pasar Riil IDX &amp; Kurs Global Langsung ke Prompt
+            </label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="btn btn-emerald" onclick="compilePrompt()">Rakit Prompt /no-hallucination</button>
+            <button class="btn btn-ghost" onclick="copyPrompt()">Salin Prompt (1-Klik)</button>
+            <button class="btn btn-ghost" onclick="downloadPromptMd()">Unduh .md</button>
+            <button class="btn btn-accent" onclick="savePromptCloud()">Simpan ke Supabase</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.74rem;color:#cbd5e1;margin-bottom:5px;font-weight:700">Hasil Prompt Siap Salin &amp; Tempel (Anti-Halusinasi)</label>
+          <textarea id="pOutput" class="prompt-out" readonly></textarea>
+          <div class="ai-launch">
+            <button class="mini-btn" onclick="copyAndOpen('https://chatgpt.com/')">Salin &amp; Buka ChatGPT</button>
+            <button class="mini-btn" onclick="copyAndOpen('https://claude.ai/')">Salin &amp; Buka Claude</button>
+            <button class="mini-btn" onclick="copyAndOpen('https://gemini.google.com/')">Salin &amp; Buka Gemini</button>
+            <button class="mini-btn" onclick="copyAndOpen('https://chat.deepseek.com/')">Salin &amp; Buka DeepSeek</button>
+            <button class="mini-btn" onclick="copyAndOpen('https://www.perplexity.ai/')">Salin &amp; Buka Perplexity</button>
+            <button class="mini-btn" onclick="copyAndOpen('https://grok.com/')">Salin &amp; Buka Grok</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALITIK PASAR RIIL IDX & SELURUH INDUSTRI -->
     <section class="grid-2">
-      <div class="card" style="--accent:var(--cyan)">
+      <div class="card" style="--accent:var(--emerald)">
         <h2>
           <span>Kinerja Seluruh Industri &amp; Berbagai PT (IDX &amp; Global Riil)</span>
-          <select id="sectorFilter" style="width:auto;padding:6px 10px" onchange="renderMarkets()">
-            <option value="ALL">Semua 11 Sektor Industri</option>
-          </select>
+          <select id="sectorFilter" style="width:auto;padding:6px 10px" onchange="renderMarkets()"><option value="ALL">Semua Sektor</option></select>
         </h2>
         <div class="scroll-box">
           <table>
-            <thead><tr><th>Simbol</th><th>Perusahaan / Indeks</th><th>Sektor Industri</th><th>Harga (id-ID)</th><th>Harian</th><th>Status</th></tr></thead>
+            <thead><tr><th>Simbol</th><th>Perusahaan / Indeks</th><th>Sektor</th><th>Harga (id-ID)</th><th>Harian</th><th>Aksi</th></tr></thead>
             <tbody id="marketTbody"></tbody>
           </table>
         </div>
       </div>
 
-      <div class="card" style="--accent:var(--emerald)">
-        <h2><span>Visualisasi Agregasi Kinerja Per Sektor Industri</span></h2>
+      <div class="card" style="--accent:var(--cyan)">
+        <h2><span>Agregasi Kinerja Sektor &amp; Tautan Ekosistem Live</span></h2>
         <div id="sectorBars"></div>
         <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:6px">
-          <a class="chip" href="https://prompt-engineer-hub.vercel.app/" target="_blank" rel="noreferrer">Vercel Production</a>
+          <a class="chip" href="https://prompt-engineer-hub.vercel.app/" target="_blank" rel="noreferrer">Vercel Live</a>
           <a class="chip" href="https://github.com/ghani24ep10007-spec" target="_blank" rel="noreferrer">GitHub: ghani24ep10007-spec</a>
           <a class="chip" href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">Cloudflare Zero Trust</a>
           <a class="chip" href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">Supabase Strict RLS</a>
@@ -258,26 +315,22 @@
       </div>
     </section>
 
+    <!-- KURS SELURUH NEGARA & PANEL OWNER RBAC -->
     <section class="grid-2">
       <div class="card" style="--accent:var(--violet)">
-        <h2><span>Kurs Mata Uang Seluruh Negara terhadap Rupiah (id-ID)</span></h2>
-        <div class="toolbar">
-          <input id="fxSearch" placeholder="Cari mata uang (USD, JPY, EUR, SGD, SAR, GBP, CNY...)" oninput="renderFx()">
-        </div>
+        <h2><span>Kurs Mata Uang Seluruh Negara ke Rupiah (id-ID)</span></h2>
+        <div class="toolbar"><input id="fxSearch" placeholder="Cari mata uang (USD, JPY, EUR, SGD, SAR, GBP, CNY...)" oninput="renderFx()"></div>
         <div class="scroll-box">
-          <table>
-            <thead><tr><th>Kode</th><th>Per 1 USD</th><th>Konversi ke Rupiah (IDR)</th></tr></thead>
-            <tbody id="fxTbody"></tbody>
-          </table>
+          <table><thead><tr><th>Kode</th><th>Per 1 USD</th><th>Nilai dalam Rupiah (IDR)</th></tr></thead><tbody id="fxTbody"></tbody></table>
         </div>
       </div>
 
-      <div class="card" style="--accent:var(--rose)" id="ownerPanel">
-        <h2><span>Kontrol Akses Pribadi Owner &amp; RBAC 7-Role (Supabase Allowlist)</span></h2>
-        <div id="ownerNotice" class="kpi-s" style="margin-bottom:10px">Hanya Owner Super Admin yang dapat memberi atau mencabut izin akses orang lain.</div>
+      <div class="card" style="--accent:var(--rose)">
+        <h2><span>Kontrol Akses Pribadi Owner &amp; RBAC 7-Role</span></h2>
+        <div id="ownerNotice" class="kpi-s" style="margin-bottom:10px">Default-Deny aktif: orang lain tanpa izin Owner ditolak HTTP 401.</div>
         <div id="ownerControls" style="display:none">
           <div class="toolbar">
-            <input id="invEmail" placeholder="Email tamu yang diizinkan">
+            <input id="invEmail" placeholder="Email tamu yang diberi izin">
             <input id="invName" placeholder="Nama lengkap">
             <select id="invRole" style="width:auto"></select>
             <button class="btn btn-accent" onclick="approveGuest()">Izinkan Akses</button>
@@ -285,23 +338,21 @@
           <div id="invResult" class="kpi-s" style="margin-bottom:10px;color:#34d399"></div>
         </div>
         <div class="scroll-box">
-          <table>
-            <thead><tr><th>Role RBAC</th><th>Level</th><th>Izin Kewenangan</th></tr></thead>
-            <tbody id="rbacTbody"></tbody>
-          </table>
+          <table><thead><tr><th>Role RBAC</th><th>Level</th><th>Izin</th></tr></thead><tbody id="rbacTbody"></tbody></table>
         </div>
       </div>
     </section>
 
+    <!-- 1.000.000 PESAN EKSEKUTIF 12 WARNA AKSEN -->
     <section class="card" style="--accent:linear-gradient(90deg,#10b981,#06b6d4,#6366f1,#f59e0b,#f43f5e,#ec4899)">
       <h2>
         <span>Visualisasi Eksekutif 1.000.000 Pesan Dinamis &bull; Semua 12 Warna Aksen</span>
-        <span class="chip" id="msgRangeInfo">Halaman 1 / 41.667 (1.000.000 Pesan)</span>
+        <span class="chip" id="msgRangeInfo">Memuat 1.000.000 pesan...</span>
       </h2>
       <div class="accent-bar" id="accentBar"></div>
       <div class="toolbar">
-        <input id="msgQuery" placeholder="Cari simbol, sektor, atau kata kunci di batch aktif..." onkeydown="if(event.key==='Enter') loadMessages(1)">
-        <input id="msgJump" type="number" min="1" max="1000000" placeholder="Lompat langsung ke pesan #1 - #1000000" style="max-width:290px" onkeydown="if(event.key==='Enter') jumpMessage()">
+        <input id="msgQuery" placeholder="Cari simbol, sektor, atau kata kunci..." onkeydown="if(event.key==='Enter') loadMessages(1)">
+        <input id="msgJump" type="number" min="1" max="1000000" placeholder="Lompat ke pesan #1 - #1000000" style="max-width:270px" onkeydown="if(event.key==='Enter') jumpMessage()">
         <button class="btn btn-ghost" onclick="loadMessages(1)">Filter</button>
         <button class="btn btn-ghost" onclick="jumpMessage()">Lompat #</button>
         <button class="btn btn-ghost" onclick="randomJump()">Acak 1 Juta</button>
@@ -319,44 +370,39 @@
 <script>
 const fmtId = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
 const fmtInt = new Intl.NumberFormat("id-ID");
+const accentHexMap = { emerald:"#10b981", cyan:"#06b6d4", indigo:"#6366f1", amber:"#f59e0b", rose:"#f43f5e", violet:"#8b5cf6", teal:"#14b8a6", sky:"#0ea5e9", fuchsia:"#d946ef", orange:"#f97316", lime:"#84cc16", pink:"#ec4899" };
+
 const app = {
   token: sessionStorage.getItem("peh_token") || "",
   user: JSON.parse(sessionStorage.getItem("peh_user") || "null"),
-  roles: [],
-  market: null,
-  accent: "ALL",
-  msgPage: 1,
-  animOn: true
+  roles: [], market: null, blueprints: [], adapters: [],
+  activePurpose: "idx_corp_analysis", accent: "ALL", msgPage: 1, animOn: true
 };
 
-// Animasi Constellation Canvas ringan 60fps
+function showToast(msg) {
+  const el = document.getElementById("toastBox");
+  el.textContent = msg;
+  el.style.display = "block";
+  setTimeout(() => { el.style.display = "none"; }, 2400);
+}
+
+// Canvas Constellation 60fps ringan
 (function initCanvas() {
-  const c = document.getElementById("bgCanvas");
-  const ctx = c.getContext("2d");
+  const c = document.getElementById("bgCanvas"), ctx = c.getContext("2d");
   let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
   window.addEventListener("resize", () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
-  const pts = Array.from({ length: 42 }, () => ({
-    x: Math.random() * w, y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45
-  }));
+  const pts = Array.from({ length: 38 }, () => ({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.42, vy: (Math.random()-0.5)*0.42 }));
   function tick() {
     if (app.animOn) {
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        p.x += p.vx; p.y += p.vy;
+        const p = pts[i]; p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.fillStyle = "rgba(56,189,248,0.55)";
-        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(56,189,248,0.5)"; ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, Math.PI*2); ctx.fill();
         for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 130) {
-            ctx.strokeStyle = `rgba(99,102,241,${0.18 * (1 - d / 130)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-          }
+          const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 125) { ctx.strokeStyle = `rgba(99,102,241,${0.17*(1-d/125)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
         }
       }
     }
@@ -371,36 +417,22 @@ function toggleAnim() {
   document.getElementById("bgCanvas").style.display = app.animOn ? "block" : "none";
 }
 
-function authHeaders() {
-  return { "Content-Type": "application/json", "Authorization": "Bearer " + app.token };
-}
+function authHeaders() { return { "Content-Type": "application/json", "Authorization": "Bearer " + app.token }; }
 
 async function doLogin() {
-  const errBox = document.getElementById("loginErr");
-  errBox.style.display = "none";
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPass").value;
-  const pin = document.getElementById("loginPin").value.trim();
-  const res = await fetch("/api/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password, pin }) });
+  const errBox = document.getElementById("loginErr"); errBox.style.display = "none";
+  const res = await fetch("/api/auth", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPass").value, pin: document.getElementById("loginPin").value.trim() })
+  });
   const data = await res.json();
-  if (!res.ok) {
-    errBox.textContent = data.error || "Akses ditolak.";
-    errBox.style.display = "block";
-    return;
-  }
-  app.token = data.token;
-  app.user = data.user;
-  app.roles = data.roles || [];
-  sessionStorage.setItem("peh_token", data.token);
-  sessionStorage.setItem("peh_user", JSON.stringify(data.user));
+  if (!res.ok) { errBox.textContent = data.error || "Akses ditolak."; errBox.style.display = "block"; return; }
+  app.token = data.token; app.user = data.user; app.roles = data.roles || [];
+  sessionStorage.setItem("peh_token", data.token); sessionStorage.setItem("peh_user", JSON.stringify(data.user));
   openDashboard();
 }
 
-function doLogout() {
-  sessionStorage.removeItem("peh_token");
-  sessionStorage.removeItem("peh_user");
-  location.reload();
-}
+function doLogout() { sessionStorage.removeItem("peh_token"); sessionStorage.removeItem("peh_user"); location.reload(); }
 
 async function openDashboard() {
   document.getElementById("vaultGate").style.display = "none";
@@ -408,14 +440,12 @@ async function openDashboard() {
   const authRes = await fetch("/api/auth", { headers: authHeaders() });
   if (!authRes.ok) return doLogout();
   const info = await authRes.json();
-  app.user = info.user;
-  app.roles = info.roles || [];
+  app.user = info.user; app.roles = info.roles || [];
 
   document.getElementById("userBadge").textContent = `${app.user.name} [${app.user.role}]`;
   document.getElementById("kRole").textContent = app.user.role.toUpperCase();
-
   document.getElementById("rbacTbody").innerHTML = app.roles.map((r) =>
-    `<tr><td><b>${r.id}</b><br><small style="color:var(--muted)">${r.label}</small></td><td>${r.level}</td><td style="font-size:0.72rem;color:var(--muted)">${r.perms.join(", ")}</td></tr>`
+    `<tr><td><b>${r.id}</b><br><small style="color:var(--muted)">${r.label}</small></td><td>${r.level}</td><td style="font-size:0.71rem;color:var(--muted)">${r.perms.join(", ")}</td></tr>`
   ).join("");
 
   if (app.user.isOwner) {
@@ -426,7 +456,106 @@ async function openDashboard() {
     document.getElementById("invRole").innerHTML = app.roles.filter((r) => r.id !== "owner_super_admin").map((r) => `<option value="${r.id}">${r.label}</option>`).join("");
     loadOwnerPanel();
   }
+  await loadPromptStudio();
   await refreshAll(false);
+}
+
+async function loadPromptStudio() {
+  const res = await fetch("/api/prompts", { headers: authHeaders() });
+  if (!res.ok) return;
+  const data = await res.json();
+  app.blueprints = data.blueprints || [];
+  app.adapters = data.adapters || [];
+
+  document.getElementById("pAiSelect").innerHTML = app.adapters.map((a) => `<option value="${a.id}">${a.name}</option>`).join("");
+  renderBlueprints();
+  await compilePrompt();
+}
+
+function renderBlueprints() {
+  document.getElementById("bpGrid").innerHTML = app.blueprints.map((b) => {
+    const hex = accentHexMap[b.accent] || "#06b6d4";
+    return `<button class="bp-item ${app.activePurpose === b.key ? "active" : ""}" style="--c:${hex}" onclick="selectBlueprint('${b.key}')">
+      <div class="bp-cat">${b.category}</div>
+      <div class="bp-ttl">${b.title}</div>
+    </button>`;
+  }).join("");
+}
+
+function selectBlueprint(key) {
+  app.activePurpose = key;
+  renderBlueprints();
+  compilePrompt();
+}
+
+async function compilePrompt() {
+  const payload = {
+    action: "compile",
+    purposeKey: app.activePurpose,
+    targetAi: document.getElementById("pAiSelect").value || "universal",
+    depth: document.getElementById("pDepth").value,
+    lang: document.getElementById("pLang").value,
+    topic: document.getElementById("pTopic").value.trim(),
+    customContext: document.getElementById("pCtx").value.trim(),
+    injectMarket: document.getElementById("pInjectMkt").checked
+  };
+  const res = await fetch("/api/prompts", { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) });
+  if (!res.ok) return;
+  const data = await res.json();
+  document.getElementById("pOutput").value = data.compiledPrompt;
+  document.getElementById("promptMeta").textContent = `${data.wordCount} kata | ${data.charCount} karakter | /no-hallucination AKTIF`;
+}
+
+async function copyPrompt() {
+  const txt = document.getElementById("pOutput").value;
+  if (!txt) return;
+  await navigator.clipboard.writeText(txt);
+  showToast("Prompt /no-hallucination disalin! Tinggal Ctrl+V di AI pilihan Anda.");
+}
+
+async function copyAndOpen(url) {
+  await copyPrompt();
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function downloadPromptMd() {
+  const txt = document.getElementById("pOutput").value;
+  if (!txt) return;
+  const blob = new Blob([txt], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `prompt-${app.activePurpose}.md`;
+  a.click();
+}
+
+async function savePromptCloud() {
+  const txt = document.getElementById("pOutput").value;
+  const bp = app.blueprints.find((b) => b.key === app.activePurpose);
+  const res = await fetch("/api/prompts", {
+    method: "POST", headers: authHeaders(),
+    body: JSON.stringify({
+      action: "save",
+      title: document.getElementById("pTopic").value.trim() || bp?.title || "Prompt Custom",
+      purposeKey: app.activePurpose,
+      targetAi: document.getElementById("pAiSelect").value,
+      promptText: txt,
+      injectMarket: document.getElementById("pInjectMkt").checked
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) return alert(data.error);
+  showToast("Prompt berhasil disimpan ke Supabase Cloud!");
+}
+
+function sendToPromptStudio(titleText, ctxText, purposeKey) {
+  app.activePurpose = purposeKey || "idx_corp_analysis";
+  document.getElementById("pTopic").value = titleText;
+  document.getElementById("pCtx").value = ctxText;
+  document.getElementById("pInjectMkt").checked = true;
+  renderBlueprints();
+  compilePrompt();
+  window.scrollTo({ top: 140, behavior: "smooth" });
+  showToast("Data dimuat ke Studio /promptengineer! Siap disalin.");
 }
 
 async function simulateRole() {
@@ -434,10 +563,8 @@ async function simulateRole() {
   const res = await fetch("/api/access", { method: "POST", headers: authHeaders(), body: JSON.stringify({ action: "simulate_role", role }) });
   const data = await res.json();
   if (!res.ok) return alert(data.error);
-  app.token = data.token;
-  app.user = data.user;
-  sessionStorage.setItem("peh_token", data.token);
-  sessionStorage.setItem("peh_user", JSON.stringify(data.user));
+  app.token = data.token; app.user = data.user;
+  sessionStorage.setItem("peh_token", data.token); sessionStorage.setItem("peh_user", JSON.stringify(data.user));
   openDashboard();
 }
 
@@ -445,20 +572,20 @@ async function loadOwnerPanel() {
   const res = await fetch("/api/access", { headers: authHeaders() });
   if (!res.ok) return;
   const data = await res.json();
-  document.getElementById("kCloudStatus").textContent = data.supabaseConnected ? "Supabase Allowlist LIVE" : "Mode Kunci Pribadi Lokal/Vercel";
+  document.getElementById("kCloudStatus").textContent = data.supabaseConnected ? "Supabase Allowlist LIVE" : "Mode Brankas Pribadi Vercel";
   document.getElementById("ownerNotice").textContent = data.supabaseConnected
-    ? `Supabase terhubung. Total akun disetujui: ${data.allowlist.length}.`
-    : "Supabase Env belum diisi: saat ini 100% hanya Owner pribadi Anda yang dapat masuk.";
+    ? `Supabase terhubung. Total akun disetujui Owner: ${data.allowlist.length}.`
+    : "Supabase Env belum diisi: 100% hanya Owner pribadi Anda yang bisa login.";
 }
 
 async function approveGuest() {
-  const email = document.getElementById("invEmail").value.trim();
-  const fullName = document.getElementById("invName").value.trim();
-  const role = document.getElementById("invRole").value;
-  const res = await fetch("/api/access", { method: "POST", headers: authHeaders(), body: JSON.stringify({ action: "approve_user", email, fullName, role }) });
+  const res = await fetch("/api/access", {
+    method: "POST", headers: authHeaders(),
+    body: JSON.stringify({ action: "approve_user", email: document.getElementById("invEmail").value.trim(), fullName: document.getElementById("invName").value.trim(), role: document.getElementById("invRole").value })
+  });
   const data = await res.json();
   if (!res.ok) return alert(data.error);
-  document.getElementById("invResult").textContent = `Akses dibuat untuk ${data.email} (${data.role}) | Pass: ${data.tempPass} | PIN: ${data.tempPin}`;
+  document.getElementById("invResult").textContent = `Akses disetujui: ${data.email} (${data.role}) | Pass: ${data.tempPass} | PIN: ${data.tempPin}`;
   loadOwnerPanel();
 }
 
@@ -469,48 +596,43 @@ async function refreshAll(force) {
   app.market = data;
 
   const ihsg = data.markets.find((m) => m.symbol === "^JKSE");
-  const sp   = data.markets.find((m) => m.symbol === "^GSPC");
   document.getElementById("kIhsg").textContent = ihsg?.price != null ? fmtId.format(ihsg.price) : "OFFLINE";
   document.getElementById("kIhsgSub").textContent = ihsg?.changePct != null ? `Harian: ${ihsg.changePct >= 0 ? "+" : ""}${fmtId.format(ihsg.changePct)}% (${ihsg.status})` : "Menunggu pasar";
-  document.getElementById("kSp").textContent = sp?.price != null ? fmtId.format(sp.price) : "OFFLINE";
-  document.getElementById("kSpSub").textContent = sp?.changePct != null ? `Harian: ${sp.changePct >= 0 ? "+" : ""}${fmtId.format(sp.changePct)}% (${sp.status})` : "Menunggu pasar";
   document.getElementById("kUsd").textContent = data.fx.idrPerUsd > 0 ? `Rp ${fmtId.format(data.fx.idrPerUsd)}` : "OFFLINE";
   document.getElementById("kFxTot").textContent = `${fmtInt.format(data.fx.totalCountries)} mata uang negara (${data.fx.source})`;
 
-  // Ticker Ribbon
-  const items = data.markets.map((m) => {
+  const tick = data.markets.map((m) => {
     const cls = (m.changePct ?? 0) >= 0 ? "pos" : "neg";
     const v = m.price != null ? fmtId.format(m.price) : "-";
     const c = m.changePct != null ? `${m.changePct >= 0 ? "+" : ""}${fmtId.format(m.changePct)}%` : "N/A";
     return `<span class="ticker-item"><b>${m.symbol}</b> ${v} <span class="${cls}">${c}</span></span>`;
   }).join("");
-  document.getElementById("tickerTrack").innerHTML = items + items;
+  document.getElementById("tickerTrack").innerHTML = tick + tick;
 
-  // Filter Sektor
   const secSel = document.getElementById("sectorFilter");
   const curSec = secSel.value || "ALL";
-  secSel.innerHTML = `<option value="ALL">Semua ${data.sectors.length} Sektor Industri</option>` +
-    data.sectors.map((s) => `<option value="${s.sector}">${s.sector} (${s.count})</option>`).join("");
+  secSel.innerHTML = `<option value="ALL">Semua ${data.sectors.length} Sektor Industri</option>` + data.sectors.map((s) => `<option value="${s.sector}">${s.sector} (${s.count})</option>`).join("");
   secSel.value = curSec;
 
-  // Bar Sektor SVG/CSS
-  const accentHex = Object.fromEntries(data.accents.map((a) => [a.key, a.hex]));
   document.getElementById("sectorBars").innerHTML = data.sectors.map((s) => {
     const pct = s.avgChangePct;
     const width = pct != null ? Math.min(100, Math.max(10, Math.abs(pct) * 28 + 18)) : 8;
-    const col = accentHex[s.accent] || "#06b6d4";
+    const col = accentHexMap[s.accent] || "#06b6d4";
     const lbl = pct != null ? `${pct >= 0 ? "+" : ""}${fmtId.format(pct)}%` : "N/A";
     return `<div class="sec-row"><span>${s.sector}</span><div class="bar-bg"><div class="bar-val" style="width:${width}%;background:${col}"></div></div><span style="text-align:right;font-weight:700;color:${col}">${lbl}</span></div>`;
   }).join("");
 
-  // 12 Warna Aksen Bar
-  document.getElementById("accentBar").innerHTML =
-    `<button class="accent-pill ${app.accent === "ALL" ? "active" : ""}" style="--c:#38bdf8" onclick="setAccent('ALL')"><span class="dot"></span>Semua 12 Aksen (1.000.000)</button>` +
-    data.accents.map((a) => `<button class="accent-pill ${app.accent === a.key ? "active" : ""}" style="--c:${a.hex}" onclick="setAccent('${a.key}')"><span class="dot"></span>${a.name}</button>`).join("");
-
+  renderAccentBar();
   renderMarkets();
   renderFx();
   loadMessages(app.msgPage);
+}
+
+function renderAccentBar() {
+  if (!app.market) return;
+  document.getElementById("accentBar").innerHTML =
+    `<button class="accent-pill ${app.accent === "ALL" ? "active" : ""}" style="--c:#38bdf8" onclick="setAccent('ALL')"><span class="dot"></span>Semua 12 Aksen (1.000.000)</button>` +
+    app.market.accents.map((a) => `<button class="accent-pill ${app.accent === a.key ? "active" : ""}" style="--c:${a.hex}" onclick="setAccent('${a.key}')"><span class="dot"></span>${a.name}</button>`).join("");
 }
 
 function renderMarkets() {
@@ -521,7 +643,9 @@ function renderMarkets() {
     const cls = (m.changePct ?? 0) >= 0 ? "pos" : "neg";
     const p = m.price != null ? `${fmtId.format(m.price)} ${m.currency}` : "-";
     const c = m.changePct != null ? `${m.changePct >= 0 ? "+" : ""}${fmtId.format(m.changePct)}%` : "-";
-    return `<tr><td><b>${m.symbol}</b></td><td>${m.name}</td><td>${m.sector}</td><td>${p}</td><td class="${cls}">${c}</td><td><span class="chip">${m.status}</span></td></tr>`;
+    const qTopic = `Analisis mendalam kinerja ${m.name} (${m.symbol}) sektor ${m.sector}`;
+    const qCtx = `Harga riil: ${p}, perubahan harian: ${c}, negara: ${m.country}, status sumber: ${m.status}.`;
+    return `<tr><td><b>${m.symbol}</b></td><td>${m.name}</td><td>${m.sector}</td><td>${p}</td><td class="${cls}">${c}</td><td><button class="mini-btn" onclick="sendToPromptStudio('${qTopic.replace(/'/g,"")}','${qCtx.replace(/'/g,"")}','idx_corp_analysis')">Jadi Prompt</button></td></tr>`;
   }).join("");
 }
 
@@ -534,16 +658,7 @@ function renderFx() {
   ).join("") || `<tr><td colspan="3" style="color:var(--muted)">Data tidak tersedia.</td></tr>`;
 }
 
-function setAccent(key) {
-  app.accent = key;
-  document.querySelectorAll(".accent-pill").forEach((el) => el.classList.remove("active"));
-  loadMessages(1);
-  if (app.market) {
-    document.getElementById("accentBar").innerHTML =
-      `<button class="accent-pill ${app.accent === "ALL" ? "active" : ""}" style="--c:#38bdf8" onclick="setAccent('ALL')"><span class="dot"></span>Semua 12 Aksen (1.000.000)</button>` +
-      app.market.accents.map((a) => `<button class="accent-pill ${app.accent === a.key ? "active" : ""}" style="--c:${a.hex}" onclick="setAccent('${a.key}')"><span class="dot"></span>${a.name}</button>`).join("");
-  }
-}
+function setAccent(key) { app.accent = key; renderAccentBar(); loadMessages(1); }
 
 async function loadMessages(page = 1, jump = 0) {
   app.msgPage = page;
@@ -552,33 +667,32 @@ async function loadMessages(page = 1, jump = 0) {
   const res = await fetch(url, { headers: authHeaders() });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    document.getElementById("msgGrid").innerHTML = `<div class="kpi-s">${err.error || "Role Anda tidak memiliki akses ke feed pesan."}</div>`;
+    document.getElementById("msgGrid").innerHTML = `<div class="kpi-s">${err.error || "Akses dibatasi untuk role ini."}</div>`;
     return;
   }
   const data = await res.json();
   app.msgPage = data.page;
   document.getElementById("msgRangeInfo").textContent = `Hal ${fmtInt.format(data.page)} / ${fmtInt.format(data.totalPages)} (${fmtInt.format(data.totalFiltered)} Pesan)`;
   document.getElementById("pagerMeta").textContent = `Semesta Aktif: ${fmtInt.format(data.totalUniverse)} Pesan Eksekutif | Aksen: ${data.accent.toUpperCase()}`;
-  document.getElementById("msgGrid").innerHTML = data.items.map((m, i) =>
-    `<div class="msg-card" style="--c:${m.accentHex};animation-delay:${Math.min(i * 18, 280)}ms">
-      <div class="msg-top"><span><b>${m.id}</b></span><span style="color:${m.accentHex};font-weight:700">${m.accentName}</span></div>
-      <div class="msg-title">${m.title}</div>
-      <div class="msg-body">${m.body}</div>
-      <div class="msg-metric">${m.metric}</div>
-    </div>`
-  ).join("");
+  document.getElementById("msgGrid").innerHTML = data.items.map((m) => {
+    const safeTitle = m.title.replace(/'/g, "");
+    const safeBody  = `${m.id}: ${m.body} | Metrik: ${m.metric}`.replace(/'/g, "");
+    return `<div class="msg-card" style="--c:${m.accentHex}">
+      <div>
+        <div class="msg-top"><span><b>${m.id}</b></span><span style="color:${m.accentHex};font-weight:700">${m.accentName}</span></div>
+        <div class="msg-title">${m.title}</div>
+        <div class="msg-body">${m.body}</div>
+      </div>
+      <div class="msg-foot">
+        <span class="msg-metric">${m.metric}</span>
+        <button class="mini-btn" onclick="sendToPromptStudio('${safeTitle}','${safeBody}','exec_viz_scr')">Jadi Prompt</button>
+      </div>
+    </div>`;
+  }).join("");
 }
 
-function jumpMessage() {
-  const v = Number(document.getElementById("msgJump").value || 0);
-  if (v >= 1 && v <= 1000000) loadMessages(1, v);
-}
-
-function randomJump() {
-  const rnd = Math.floor(Math.random() * 1000000) + 1;
-  document.getElementById("msgJump").value = rnd;
-  loadMessages(1, rnd);
-}
+function jumpMessage() { const v = Number(document.getElementById("msgJump").value || 0); if (v >= 1 && v <= 1000000) loadMessages(1, v); }
+function randomJump() { const r = Math.floor(Math.random() * 1000000) + 1; document.getElementById("msgJump").value = r; loadMessages(1, r); }
 
 if (app.token && app.user) openDashboard();
 </script>

@@ -16,6 +16,7 @@ const PORT = Number(process.env.PORT || 8095);
 const routes = {
   "/api/health": (await import("./api/health.js")).default,
   "/api/auth": (await import("./api/auth.js")).default,
+  "/api/prompts": (await import("./api/prompts.js")).default,
   "/api/market": (await import("./api/market.js")).default,
   "/api/messages": (await import("./api/messages.js")).default,
   "/api/access": (await import("./api/access.js")).default
