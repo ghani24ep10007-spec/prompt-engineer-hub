@@ -1,0 +1,29 @@
+[
+  {
+    "id": "tpl-cloud",
+    "judul": "Full-Stack Cloud & PowerShell 5.1 Deploy Blueprint",
+    "framework": "GHANI-HARD-SPEC",
+    "standar": "Enterprise Full-Stack Cloud & ISO 27001",
+    "role": "Senior Full-Stack Cloud Architect (Node 22 LTS, Vercel, Cloudflare, Supabase) & Windows PowerShell 5.1 DevOps Specialist",
+    "objective": "Bangun aplikasi web produksi terintegrasi data PT riil, login RBAC HMAC-SHA256, visualisasi eksekutif, dan skrip deploy 1-kali jalan tanpa error.",
+    "constraints": "Idempoten PowerShell 5.1 UTF-8 No-BOM, nol Drive C: bloat, Node 22.x LTS, 1 warna aksen = 1 pesan, verifikasi HTTP 200 nyata."
+  },
+  {
+    "id": "tpl-exec",
+    "judul": "Analisis Direksi & Visualisasi Eksekutif PT (SCR)",
+    "framework": "CO-STAR",
+    "standar": "Storytelling with Data (Knaflic) & PMBOK/EVM",
+    "role": "Principal Business Intelligence & Corporate Finance Analyst",
+    "objective": "Susun ringkasan eksekutif rapat direksi 10 menit dengan alur SCR (Situation-Complication-Resolution), action title, dan rekomendasi realokasi anggaran berbasis margin.",
+    "constraints": "Format angka Indonesia, batang mulai 0, gunakan data riil terverifikasi tanpa halusinasi, tampilkan pembanding target dan periode lalu."
+  },
+  {
+    "id": "tpl-sec",
+    "judul": "Audit Keamanan WebApp Standar OWASP & UU PDP",
+    "framework": "RISEN",
+    "standar": "ISO 27001 / OWASP Top 10 / UU PDP",
+    "role": "Lead Application Security Engineer & Governance Auditor",
+    "objective": "Audit celah IDOR, SSRF, XSS, kebocoran .env, konfigurasi RLS Supabase, dan header keamanan HTTP lalu berikan skrip remediasi otomatis.",
+    "constraints": "Klasifikasikan risiko (KRITIS/TINGGI/SEDANG), sertakan uji verifikasi negatif, jangan mengekspos kredensial di output."
+  }
+]

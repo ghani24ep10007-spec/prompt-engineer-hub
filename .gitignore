@@ -4,3 +4,15 @@
 node_modules
 *.log
 *.tmp
+.vercel
+.env*
+# [Security Hardening - Auto Added]
+.env.local
+.env.*.local
+.env.supabase.generated
+*.sqlite
+*.db
+*.key
+supabase-master.env
+node_modules/
+.next/
